@@ -1369,6 +1369,48 @@ details.entry[open] .plus-icon { transform: rotate(45deg); color: var(--hot); }
   transition: 0.14s ease;
 }
 .wechat-qr-btn:hover { background: rgba(118, 232, 152, 0.24); border-color: #a9f5c0; color: #fff; }
+.kook-join-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(141, 227, 74, 0.16);
+  border: 1px solid rgba(154, 240, 88, 0.5);
+  border-radius: 7px;
+  padding: 4px 11px;
+  color: #b7ff7a;
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+  text-decoration: none;
+  transition: 0.14s ease;
+}
+.kook-join-btn:hover { background: rgba(141, 227, 74, 0.28); border-color: #d0ff9e; color: #fff; text-decoration: none; }
+.footer-kook-card {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: rgba(141, 227, 74, 0.09);
+  border: 1px solid rgba(154, 240, 88, 0.42);
+  border-radius: 12px;
+  text-decoration: none;
+  transition: 0.14s ease;
+}
+.footer-kook-card:hover { background: rgba(141, 227, 74, 0.18); border-color: #c8ff8c; text-decoration: none; }
+.footer-kook-badge {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #7be639, #45b822);
+  color: #0e1a0a;
+  font-weight: 900;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: 0.5px;
+  flex-shrink: 0;
+}
 .community-footer-row {
   display: flex;
   flex-wrap: wrap;
