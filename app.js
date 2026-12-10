@@ -1,6 +1,6 @@
 (() => {
   const PAGE_SIZE = 24;
-  const IMG_VER = "?v=7020v3";
+  const IMG_VER = "?v=7022v1";
   const imgUrl = (p) => (p ? `${esc(p)}${IMG_VER}` : "");
 
   const CAT_META = {

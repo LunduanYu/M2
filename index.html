@@ -3,8 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>M2 · 迷幻奇境 7020 全量强化与古董图鉴</title>
-  <meta name="description" content="Dota 2 暗黑狂欢·迷幻奇境 ClientVersion 7020 全量图鉴：1,187 条强化、古董配方、31 英雄纪念品、难度 4/5 无尽、隐藏 Boss 阿哈利姆与木偶王真身完整攻略。" />
+  <title>M2 · 迷幻奇境 7022 全量强化与古董图鉴</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -13,8 +12,8 @@
     <div class="wrap top-inner">
       <a class="brand" href="#top">
         <span class="brand-mark">✷</span>
-        <span>M2 · 迷幻奇境 强化图鉴</span>
-        <span class="brand-ver">7020 · 2026-12-10</span>
+        <span>M2 · 迷幻奇境图鉴</span>
+        <span class="brand-ver">7022 · 2026-12-10</span>
       </a>
       <nav class="nav">
         <a href="#catalog">查图鉴</a>
@@ -22,7 +21,7 @@
         <a href="#catalog" id="nav-antiques">古董配方</a>
         <a href="#difficulty-guide">🔥 难度4/5 & 阿哈利姆</a>
         <a href="#boss-guide">👑 木偶王攻略</a>
-        <a href="#patch7020">刷新计算器</a>
+        <a href="#patch7020">🆕 7021/7022 热修 & 刷新计算器</a>
       </nav>
       <div class="top-actions">
         <button class="icon-pill-btn" id="toggle-en" aria-pressed="false" title="显示或隐藏英文原名与英文说明对照">中 / EN</button>
@@ -37,23 +36,24 @@
   <section class="hero" id="top">
     <div class="wrap hero-grid">
       <div>
-        <div class="kicker">DOTA 2 · 暗黑狂欢第二幕下半段 · CLIENT 7020 本地实况解包</div>
-        <h1>迷幻奇境<br /><em>7020 全量图鉴</em></h1>
+        <div class="kicker">DOTA 2 · 暗黑狂欢第二幕下半段 · CLIENT 7022 本地实况解包</div>
+        <h1>M2 · 迷幻奇境<br /><em>7022 全量图鉴</em></h1>
         <p class="hero-sub">
-          直读最新客户端 <code>7020</code> VPK 原版高清图标与官方简中文本，全量收录 <strong id="hero-total-cnt">1,187</strong> 条强化、古董、纪念品、奇遇、高难精英词缀与永久升级；全部 <strong>1,360</strong> 张游戏原版高清图标站内秒开，内置 <strong>7020 逐项旧→新对比</strong>、多级配方跳转与同屏对比。
+          直读本地最新客户端 <code>7022</code>（含 7020 大更 + 7021/7022 热修）VPK 图标与官方简中文本，全量收录 <strong id="hero-total-cnt">1,187</strong> 条强化、古董、纪念品、奇遇、高难精英词缀与永久升级；全部 <strong>1,360</strong> 张游戏原版高清图标站内秒开，内置 <strong>7016 → 7022 逐项旧→新对比</strong>、多级配方跳转与同屏对比。
         </p>
         <div class="hero-actions">
-          <button class="btn-primary" id="cta-patch">✨ 只看 7020 新增与改动 (<span id="cta-patch-cnt">305</span>)</button>
+          <button class="btn-primary" id="cta-patch">✨ 只看 7020–7022 新增与改动 (<span id="cta-patch-cnt">305</span>)</button>
           <button class="btn-ghost" id="cta-antiques">🏺 古董合成树</button>
-          <a class="btn-ghost" href="#boss-guide">👑 木偶王 & 真身攻略</a>
+          <a class="btn-ghost" href="#boss-guide">👑 木偶王 &amp; 真身攻略</a>
           <button class="btn-ghost" id="cta-relics">🧙 按 31 英雄查全池</button>
+          <a class="btn-ghost" href="#patch7020">🆕 7021/7022 热修 &amp; 魔改</a>
         </div>
       </div>
 
       <div class="spotlight">
         <div class="spotlight-head">
-          <span class="spotlight-title">🔥 2026-12-10（7020）版本核心亮点</span>
-          <span class="badge b-new">1,360 张游戏原版高清图标</span>
+          <span class="spotlight-title">🔥 2026-12-10（7020–7022）版本核心亮点</span>
+          <span class="badge b-new">已同步至最新 7022 热修</span>
         </div>
         <ul class="spotlight-list" id="spotlight-list"></ul>
         <div class="spotlight-foot">
@@ -89,11 +89,11 @@
       </div>
       <div class="scope-cell">
         <div class="scope-num green" id="st-diff">—</div>
-        <div class="scope-label">7020 新增 / 数值改动条目</div>
+        <div class="scope-label">7020–7022 新增 / 改动条目</div>
       </div>
       <div class="scope-cell">
-        <div class="scope-num" style="font-size:16px;padding-top:4px;">客户端快照 7020</div>
-        <div class="scope-label">2026-12-10 · 对比基准 <code>7016</code></div>
+        <div class="scope-num" style="font-size:16px;padding-top:4px;">客户端快照 7022</div>
+        <div class="scope-label">本地 VPK 原图 · 对比基准 <code>7016</code></div>
       </div>
     </div>
   </div>
@@ -715,16 +715,65 @@
           </div>
         </div>
       </div>
+
+      <!-- Aghanim Defeat Rewards -->
+      <div class="boss-callout" style="margin-top:14px;border-color:rgba(255,204,116,.38);background:rgba(255,204,116,.07);">
+        <strong style="color:var(--tier3);">🎁 击败阿哈利姆给什么奖励？（实锤解包自 <code>achievements.vdata</code> &amp; <code>dota_english.txt</code>）</strong>
+        <ul style="margin:8px 0 0 18px;padding:0;line-height:1.7;">
+          <li><strong>2 项隐藏成就（计入「完成所有成就」总进度）</strong>：<code>ID 28</code> 抵达巅峰法师（Reach The Apex Mage）+ <code>ID 29</code> 击败巅峰法师（Defeat The Apex Mage，<code>m_bSecretReward = true</code>）。</li>
+          <li><strong>2 条阿哈利姆专属语音轮盘</strong>：<em>"Here I am! OR AM I HERE? I'M IN YOUR HEAD!"</em> 与 <em>"Whew! That was hard! That's a thing I would say if it hadn't been easy!"</em></li>
+          <li><strong>额外结算齿轮（<code>cogs_secret_boss</code>）</strong>：结算面板单独发放击败隐藏 Boss 的额外齿轮，同样享受难度倍率（<code>+10%/级</code>，最高 <code>+100%</code>）与组队人数加成（<code>+5%/队友</code>）。</li>
+          <li><strong>无额外专属饰品/信使</strong>：已核验 <code>items_english.txt</code>，当前 7022 版本没有新增阿哈利姆专属饰品或信使掉落。</li>
+        </ul>
+      </div>
     </div>
   </section>
 
-  <!-- 7020 Economy, Reroll Calculator & Boss Meta -->
+  <!-- 7020-7022 Patch Details, Hotfixes, Reroll Calculator & Boss Meta -->
   <section class="sec" id="patch7020">
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <div class="kicker">PATCH 7020 META & CALCULATOR</div>
-          <h2>商店刷新费计算器、限时特惠升阶与 Boss 机制</h2>
+          <div class="kicker">PATCH 7020–7022 HOTFIXES · HERO OVERRIDES · CALCULATOR</div>
+          <h2>🆕 7021/7022 最新热修、英雄/装备奇境魔改、水人新形态与刷新计算器</h2>
+        </div>
+        <span class="badge b-new">已同步至 ClientVersion 7022 (c0aed141f6)</span>
+      </div>
+
+      <!-- Brand-New 7021/7022 Hotfixes & Hero/Stage/Achievement Updates -->
+      <div class="meta-grid" style="margin-bottom:16px;">
+        <div class="meta-card" style="border-color:rgba(125,227,154,.35);">
+          <h3>🔥 7021 &amp; 7022 最新热修（2026-12-10）</h3>
+          <ul>
+            <li><strong>【7022】电炎绝手词缀削弱</strong>：<code>霹雳铁手·攻击次数</code> 词缀移除了附带的 <code>armor_reduction_per_attack (0.4/0.6/0.8/1)</code>，现仅保留 <code>+1/2/3/4</code> 次攻击。</li>
+            <li><strong>【7022】怪物寻路修复</strong>：移除 <code>npc_units_custom.txt</code> 中数十个怪物/Boss 的 <code>PathfindingSearchDepthScale (0.1/0.2)</code>，修复高难怪物卡墙/停滞。</li>
+            <li><strong>【7022】裂魂人冲刺修正</strong>：<code>BullRush_Intrinsic</code> 的 <code>creep_movespeed_percent</code> 由 <code>int32</code> 改为 <code>float32</code>。</li>
+            <li><strong>【7021】限时商店权重拆分</strong>：原 <code>强化工具 5%</code> 拆为<strong>宝石升级器 5%</strong> + <strong>邪异净化器 3%</strong>，普通装备权重由 <code>65% → 62%</code>（纪念品 15% / 魔晶 15% 不变）。</li>
+            <li><strong>【7021】剧毒大招传染上限</strong>：奇境中 <code>剧毒瘟疫</code> 每次扩散新增上限 <strong>最多感染 20 个单位</strong>（<code>max_spread_targets = 20</code>）。</li>
+            <li><strong>【7021】贝格至友冷却修复</strong>：本体 <code>吞噬 (Engorge)</code> 冷却由 <code>13/9/5s → 30s</code>（奇境覆盖中为 <code>35s</code>）。</li>
+          </ul>
+        </div>
+
+        <div class="meta-card">
+          <h3>⚔️ 7020 英雄 &amp; 装备奇境魔改（<code>npc_abilities_override</code>）</h3>
+          <ul>
+            <li><strong>星锻之锤 &amp; 陨星锤</strong>：引导均改为 <code>1s</code>；<strong>星锻之锤移除了最大生命百分比伤害</strong>（<code>impact_damage_units_pct_health = 0</code>，固定 <code>300</code> 冲击伤）。</li>
+            <li><strong>光之守卫大加强</strong>：查克拉 CD <code>30/26/22/18 → 24/20/16/12s</code>、回蓝 <code>125/200/275/350</code>；灵魂形态 CD <code>85/80/75 → 60/50/40s</code>、持续 <code>30/35/40s</code>。</li>
+            <li><strong>戴泽 &amp; 熊战士</strong>：戴泽先天编织对 Boss（<code>absolute_no_cc</code>）效果降至 <strong>50%</strong>；熊战士激怒奇境减伤 <code>30/40/50%</code>，CD <code>45/40/35s</code>（A 杖 <code>=30s</code>）。</li>
+            <li><strong>凯（Kez）4 技能 CD</strong>：武士刀 / 绝影刃 <code>12/10/8/6s</code>；回音斩 / 猎鹰冲 <code>18/16/14/12s</code>。</li>
+            <li><strong>其他平衡</strong>：电炎霹雳铁手 <code>damage_pct</code> <code>75% → 45/55/65/75%</code>；狙击手霰弹充能 <code>25 → 25/23/21/19s</code>；黑贤离子外壳 CD <code>9 → 9/8.5/8/7.5s</code>；莉娜神灭斩 <code>500/650/800 → 450/600/750</code>；卡尔幽灵漫步 CD <code>30 → 25s</code>；马戏团玩具 CD <code>3s</code>。</li>
+            <li><strong>破晓 &amp; 贝格专属覆盖</strong>：破晓大招 CD <code>60/50/40s</code>（A 杖光环 3s）；Bex 大招 CD <code>75/65/55s</code>、恐惧阈值 <code>275</code>、疯狂对 Boss 伤 <code>100 + 20/级</code>。</li>
+          </ul>
+        </div>
+
+        <div class="meta-card">
+          <h3>🗺️ 新关卡、水人 Boss 新形态与成就大更</h3>
+          <ul>
+            <li><strong>第 3 幕新战斗关</strong>：新增 <code>combat_12_gaolers</code>（狱卒关）与隐藏第 15 关 <code>combat_15_aghanim</code>，并新增 7 种怪物（巨型甲虫、自爆虫群、沙刺蝎、粘液发射器、奇境娜迦海妖等）。</li>
+            <li><strong>变体精灵 Boss 新形态</strong>：新增 5 位英雄变身技能（<strong>玛尔斯矛阵+士兵墙、风行集中火力、神谕气运之末、破晓星破天惊、贝格尖啸+疯狂</strong>）与潮汐波击退。</li>
+            <li><strong>难度 0 新手保护</strong>：前 3 战斗关怪数 <code>-10%</code>、肉山基础移速降为 <code>200</code>、前 3 关超时增援不升怪物等级；老滑头回归间隔由 <code>3 → 2</code> 关。</li>
+            <li><strong>成就系统大更</strong>：新增 <strong>9 项成就</strong>（抵达/击败阿哈利姆、击杀 10,000 敌人、技能升至 8 级、百万治疗、百万金币、鸡蛋翻倍成功、大帐篷混战最后存活、解锁全部英雄）；全英雄通关升级为<strong>难度 5</strong>，全古董目标为打造 <strong>22 件</strong>不同古董。</li>
+          </ul>
         </div>
       </div>
 
@@ -842,10 +891,10 @@
   <footer id="sources">
     <div class="wrap">
       <p style="margin:0 0 6px;color:var(--muted);">
-        <strong>数据与美术来源</strong>：Dota 2 <code>7020</code> 客户端提取 956 张官方原版 PNG 图标与简中文本（<code>abilities_schinese.txt</code> / <code>items_schinese.txt</code> / <code>dark_carnival_game_mode_schinese.txt</code> / <code>addon_schinese.txt</code>）+ <code>GameTracking-Dota2</code> <code>13bee14fd2</code> 对比 <code>5cecce2188</code> 精确 Diff。
+        <strong>数据与美术来源</strong>：本地 Dota 2 <code>pak01_dir.vpk</code> 实时提取 1,360 张官方原版高清图标与简中文本（<code>abilities_schinese.txt</code> / <code>items_schinese.txt</code> / <code>dark_carnival_game_mode_schinese.txt</code> / <code>addon_schinese.txt</code>）+ <code>GameTracking-Dota2</code> <code>c0aed141f6</code>（7022）对比 <code>5cecce2188</code>（7016）精确 Diff。
       </p>
       <p style="margin:0;">
-        M2 迷幻奇境图鉴 · 客户端版本 <code>7020 (2026-12-10)</code> · 静态离线图库（零第三方依赖），欢迎分享给开黑队友！
+        公开静态站：<strong>M2</strong> · 覆盖 Dota 2 暗黑狂欢 <code>7020–7022</code>（第二幕下半段 + 最新热修），全部 1,360 张游戏原版高清图标随站托管。
       </p>
     </div>
   </footer>
