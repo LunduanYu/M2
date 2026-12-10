@@ -17,11 +17,11 @@
       </a>
       <nav class="nav">
         <a href="#catalog">查图鉴</a>
-        <a href="#catalog" id="nav-relics">英雄纪念品</a>
+        <a href="#shop-matrix">🛒 英雄装备池</a>
         <a href="#catalog" id="nav-antiques">古董配方</a>
         <a href="#difficulty-guide">🔥 难度4/5 & 阿哈利姆</a>
         <a href="#boss-guide">👑 木偶王攻略</a>
-        <a href="#patch7020">🆕 7021/7022 热修 & 刷新计算器</a>
+        <a href="#patch7020">🆕 7021/7022 热修</a>
       </nav>
       <div class="top-actions">
         <button class="icon-pill-btn" id="toggle-en" aria-pressed="false" title="显示或隐藏英文原名与英文说明对照">中 / EN</button>
@@ -43,6 +43,7 @@
         </p>
         <div class="hero-actions">
           <button class="btn-primary" id="cta-patch">✨ 只看 7020–7022 新增与改动 (<span id="cta-patch-cnt">305</span>)</button>
+          <a class="btn-ghost" href="#shop-matrix">🛒 查英雄能买啥装备</a>
           <button class="btn-ghost" id="cta-antiques">🏺 古董合成树</button>
           <a class="btn-ghost" href="#boss-guide">👑 木偶王 &amp; 真身攻略</a>
           <button class="btn-ghost" id="cta-relics">🧙 按 31 英雄查全池</button>
@@ -161,6 +162,69 @@
       <div class="meta-bar" style="margin-top:18px;">
         <div id="result-meta-bottom"></div>
         <div class="pager" id="pager-bottom"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hero x Item Shop Pool Matrix (Bidirectional Lookup) -->
+  <section class="sec" id="shop-matrix">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="kicker">SHOP ITEM POOL MATRIX · 31 HEROES × 150 ITEMS</div>
+          <h2>🛒 英雄 × 装备商店全池图鉴（双向查 &amp; 多选求交集）</h2>
+        </div>
+        <div class="sm-mode-tabs" role="tablist">
+          <button class="sm-mode-btn active" id="sm-mode-item" aria-pressed="true">🔍 按装备反查英雄</button>
+          <button class="sm-mode-btn" id="sm-mode-hero" aria-pressed="false">🧙 按英雄查全商店</button>
+        </div>
+      </div>
+
+      <p style="margin:0 0 14px;font-size:13.5px;color:var(--muted);line-height:1.65;">
+        直读官方 <code>dark_carnival_game_mode_item_pool.vdata</code>、<code>items.txt</code> 与古董配方树，精确展开全部 <strong>31 位英雄</strong> 的商店成品大件、可合古董与<strong>会随合成路线刷出的关键中间件</strong>（例如想买<strong>原版法师克星</strong>、<strong>洞察烟斗</strong>、<strong>辉耀</strong>、<strong>疯狂面具</strong>、<strong>赤红甲</strong>，一眼查出哪些英雄能刷到、以及由哪件成品/古董带出）。
+      </p>
+
+      <!-- Mode A: Item -> Heroes (with Multi-Select Intersection) -->
+      <div id="sm-item-view">
+        <div class="filters" style="margin-bottom:14px;">
+          <div class="filter-row">
+            <input id="sm-q" class="search-input" type="search"
+              placeholder="搜装备反查英雄：法师克星、辉耀、烟斗、赤红甲、疯狂面具、黯灭、撒旦、蝴蝶、原力靴、mage slayer..." />
+            <button id="sm-clear" class="clear-btn">清空选中 / 搜索</button>
+          </div>
+          <div class="pills" id="sm-kind-pills"></div>
+          <div class="sm-quick-row" id="sm-quick-row">
+            <span style="font-size:12px;color:var(--dim);margin-right:2px;">高频快查：</span>
+            <button class="quick-chip" data-sm-pick="item_mage_slayer">🗡️ 法师克星</button>
+            <button class="quick-chip" data-sm-pick="item_radiance">☀️ 辉耀</button>
+            <button class="quick-chip" data-sm-pick="item_pipe">🛡️ 洞察烟斗</button>
+            <button class="quick-chip" data-sm-pick="item_crimson_guard">🧱 赤红甲</button>
+            <button class="quick-chip" data-sm-pick="item_mask_of_madness">😈 疯狂面具</button>
+            <button class="quick-chip" data-sm-pick="item_desolator">⚔️ 黯灭</button>
+            <button class="quick-chip" data-sm-pick="item_satanic">🩸 撒旦</button>
+            <button class="quick-chip" data-sm-pick="item_butterfly">🦋 蝴蝶</button>
+            <button class="quick-chip" data-sm-pick="item_dc_force_boots">👢 原力靴</button>
+            <button class="quick-chip" data-sm-pick="item_dc_vindicators_axe">🪓 复仇者之斧</button>
+            <button class="quick-chip" data-sm-pick="item_dc_arcanists_armor">🔰 奥术师护甲</button>
+            <button class="quick-chip" data-sm-pick="item_dc_vermillion_robe">🔥 朱红长袍</button>
+          </div>
+        </div>
+
+        <!-- Multi-Select Intersection Result Panel -->
+        <div id="sm-selection-panel"></div>
+
+        <!-- Item Cards Grid -->
+        <div class="meta-bar" style="margin-bottom:10px;">
+          <div id="sm-item-meta">正在加载装备商店池...</div>
+          <div style="font-size:12px;color:var(--dim);">💡 点击任意装备卡片可加入「多选交集」，支持同时筛选能买多件装备的英雄</div>
+        </div>
+        <div class="sm-item-grid" id="sm-item-grid"></div>
+      </div>
+
+      <!-- Mode B: Hero -> Full Shop Pool -->
+      <div id="sm-hero-view" style="display:none;">
+        <div class="sm-hero-picker" id="sm-hero-picker"></div>
+        <div id="sm-hero-detail"></div>
       </div>
     </div>
   </section>

@@ -1,6 +1,6 @@
 (() => {
   const PAGE_SIZE = 24;
-  const IMG_VER = "?v=7022v1";
+  const IMG_VER = "?v=7022v2";
   const imgUrl = (p) => (p ? `${esc(p)}${IMG_VER}` : "");
 
   const CAT_META = {
@@ -851,9 +851,376 @@
     });
     updateCalculator();
 
+    initShopMatrix();
+
     readURL();
     savePins();
     render();
+  }
+
+  // =========================================================================
+  // Bidirectional Hero x Item Shop Pool Matrix (#shop-matrix)
+  // =========================================================================
+  function initShopMatrix() {
+    const smData = DATA.shop_matrix;
+    if (!smData || !$("sm-item-grid")) return;
+
+    const ITEM_MAP = {};
+    smData.items.forEach((it) => { ITEM_MAP[it.id] = it; });
+
+    const smState = {
+      mode: "item", // "item" | "hero"
+      kind: "all",  // "all" | "item" | "antique" | "component" | "lto"
+      q: "",
+      selectedItems: ["item_mage_slayer"], // Default highlight a super popular example!
+      hero: "gyrocopter",
+    };
+
+    const KIND_TABS = [
+      { key: "all",       label: "全部装备",       cnt: smData.items.length },
+      { key: "item",      label: "⚔️ 商店大件",    cnt: smData.items.filter((x) => x.kind === "item").length },
+      { key: "antique",   label: "🏺 可合古董",    cnt: smData.items.filter((x) => x.kind === "antique").length },
+      { key: "component", label: "🧩 关键中间件",  cnt: smData.items.filter((x) => x.kind === "component").length },
+      { key: "lto",       label: "⚡ 限时特惠全员池", cnt: smData.items.filter((x) => x.lto_global).length },
+    ];
+
+    function itemHeroesSet(it) {
+      const s = new Set(it.direct_heroes || []);
+      Object.keys(it.via_heroes || {}).forEach((h) => s.add(h));
+      Object.keys(it.lto_upgrade_heroes || {}).forEach((h) => s.add(h));
+      return s;
+    }
+
+    function heroItemSourceTags(heroSlug, it) {
+      const tags = [];
+      if ((it.direct_heroes || []).includes(heroSlug)) {
+        if (it.kind === "antique") tags.push(`<span class="sm-src-tag sm-src-antique">古董池</span>`);
+        else tags.push(`<span class="sm-src-tag sm-src-direct">商店大件</span>`);
+      }
+      const viaParents = (it.via_heroes || {})[heroSlug];
+      if (viaParents && viaParents.length) {
+        const pNames = viaParents.slice(0, 2).map((pid) => ITEM_MAP[pid]?.cn || pid.replace("item_dc_", "").replace("item_", "")).join(" / ");
+        const more = viaParents.length > 2 ? ` 等${viaParents.length}件` : "";
+        tags.push(`<span class="sm-src-tag sm-src-via">合成 ${esc(pNames)}${more} 刷出</span>`);
+      }
+      const ltoBase = (it.lto_upgrade_heroes || {})[heroSlug];
+      if (ltoBase) {
+        const bCn = ITEM_MAP[ltoBase]?.cn || ltoBase;
+        tags.push(`<span class="sm-src-tag sm-src-lto">限时 ${esc(bCn)} 升阶</span>`);
+      }
+      return tags.join("");
+    }
+
+    function setMode(mode) {
+      smState.mode = mode;
+      $("sm-mode-item").classList.toggle("active", mode === "item");
+      $("sm-mode-hero").classList.toggle("active", mode === "hero");
+      $("sm-mode-item").setAttribute("aria-pressed", mode === "item" ? "true" : "false");
+      $("sm-mode-hero").setAttribute("aria-pressed", mode === "hero" ? "true" : "false");
+      $("sm-item-view").style.display = mode === "item" ? "" : "none";
+      $("sm-hero-view").style.display = mode === "hero" ? "" : "none";
+      if (mode === "hero") renderHeroView();
+      else renderItemView();
+    }
+
+    function renderKindPills() {
+      $("sm-kind-pills").innerHTML = KIND_TABS.map((t) => `
+        <button class="pill" data-sm-kind="${t.key}" aria-pressed="${smState.kind === t.key ? "true" : "false"}">
+          <span>${t.label}</span>
+          <span class="pill-cnt">${t.cnt}</span>
+        </button>
+      `).join("");
+      $("sm-kind-pills").querySelectorAll(".pill").forEach((b) => {
+        b.addEventListener("click", () => {
+          smState.kind = b.dataset.smKind;
+          renderItemView();
+        });
+      });
+    }
+
+    function renderSelectionPanel() {
+      const panel = $("sm-selection-panel");
+      if (!smState.selectedItems.length) {
+        panel.innerHTML = "";
+        return;
+      }
+      const selObjs = smState.selectedItems.map((id) => ITEM_MAP[id]).filter(Boolean);
+      // Compute hero intersection across all selected items (excluding lto_only unless no regular heroes)
+      let matched = DATA.heroes.map((h) => h.slug);
+      selObjs.forEach((it) => {
+        const set = itemHeroesSet(it);
+        if (it.kind === "lto_only" && set.size === 0) return; // all 31 via LTO
+        matched = matched.filter((slug) => set.has(slug));
+      });
+
+      const ltoGlobalNames = selObjs.filter((x) => x.lto_global).map((x) => x.cn);
+      const chipsHtml = selObjs.map((it) => `
+        <button class="sm-sel-chip" data-sm-unpick="${esc(it.id)}" title="点击移除">
+          ${it.icon ? `<img src="${imgUrl(it.icon)}" alt="" />` : ""}
+          <span>${esc(it.cn)}</span>
+          <span style="opacity:.75;">×</span>
+        </button>
+      `).join("");
+
+      const heroesHtml = matched.length
+        ? `<div class="sm-match-heroes">${matched.map((slug) => {
+            const h = HERO_MAP[slug];
+            if (!h) return "";
+            const rows = selObjs.map((it) => {
+              const st = heroItemSourceTags(slug, it);
+              if (!st && it.lto_global) return `<span class="sm-src-tag sm-src-lto">${esc(it.cn)}: 限时特惠</span>`;
+              return selObjs.length > 1
+                ? `<div style="font-size:11px;color:var(--muted);margin-top:3px;"><strong>${esc(it.cn)}</strong>：${st}</div>`
+                : `<div class="sm-src-tags">${st}</div>`;
+            }).join("");
+            return `
+              <div class="sm-hero-match-card" data-sm-inspect-hero="${esc(slug)}" title="点击查看 ${esc(h.cn)} 完整商店装备池">
+                <img src="${imgUrl(h.icon)}" alt="${esc(h.cn)}" />
+                <div style="min-width:0;flex:1;">
+                  <div style="font-weight:700;font-size:13px;color:var(--ink);">${esc(h.cn)} <span class="en-inline">${esc(h.en)}</span></div>
+                  ${rows}
+                </div>
+              </div>
+            `;
+          }).join("")}</div>`
+        : `<div style="color:#ff9e9e;font-size:13px;padding:6px 2px;">没有单一英雄的常规商店池同时包含以上全部 ${selObjs.length} 件装备（可点击上方装备标签移除其中一件再查）。</div>`;
+
+      panel.innerHTML = `
+        <div class="sm-sel-panel">
+          <div class="sm-sel-head">
+            <div class="sm-sel-chips">
+              <span style="font-size:13px;font-weight:700;color:var(--ink);">已选装备（${selObjs.length}）：</span>
+              ${chipsHtml}
+              <span class="badge b-new">${matched.length} / 31 位英雄可买</span>
+            </div>
+            <button class="clear-btn" id="sm-unpick-all" style="padding:4px 10px;font-size:12px;">清空选中</button>
+          </div>
+          ${ltoGlobalNames.length ? `<div style="font-size:12px;color:#8ad3ff;">⚡ 提示：<strong>${esc(ltoGlobalNames.join("、"))}</strong> 同时位于「限时特惠全员池」，除下列常规商店池英雄外，其余英雄也有概率在限时特惠栏刷到。</div>` : ""}
+          ${heroesHtml}
+        </div>
+      `;
+
+      panel.querySelectorAll("[data-sm-unpick]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          smState.selectedItems = smState.selectedItems.filter((x) => x !== btn.dataset.smUnpick);
+          renderItemView();
+        });
+      });
+      if ($("sm-unpick-all")) {
+        $("sm-unpick-all").addEventListener("click", () => {
+          smState.selectedItems = [];
+          renderItemView();
+        });
+      }
+      panel.querySelectorAll("[data-sm-inspect-hero]").forEach((el) => {
+        el.addEventListener("click", () => {
+          smState.hero = el.dataset.smInspectHero;
+          setMode("hero");
+        });
+      });
+    }
+
+    function renderItemView() {
+      renderKindPills();
+      renderSelectionPanel();
+
+      const q = smState.q.trim().toLowerCase();
+      const list = smData.items.filter((it) => {
+        if (smState.kind === "item" && it.kind !== "item") return false;
+        if (smState.kind === "antique" && it.kind !== "antique") return false;
+        if (smState.kind === "component" && it.kind !== "component") return false;
+        if (smState.kind === "lto" && !it.lto_global) return false;
+        if (q) {
+          const hay = `${it.cn} ${it.en} ${it.id}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      $("sm-item-meta").textContent = `显示 ${list.length} / ${smData.items.length} 件可购装备 · 已选中 ${smState.selectedItems.length} 件`;
+
+      const kindBadge = {
+        item: `<span class="sm-src-tag sm-src-direct">大件</span>`,
+        antique: `<span class="sm-src-tag sm-src-antique">古董</span>`,
+        component: `<span class="sm-src-tag sm-src-via">中间件</span>`,
+        lto_only: `<span class="sm-src-tag sm-src-lto">仅限时</span>`,
+      };
+
+      $("sm-item-grid").innerHTML = list.map((it) => {
+        const heroes = [...itemHeroesSet(it)];
+        const isSel = smState.selectedItems.includes(it.id);
+        const preview = heroes.slice(0, 10).map((slug) => {
+          const h = HERO_MAP[slug];
+          return h ? `<img class="sm-mini-hero" src="${imgUrl(h.icon)}" alt="${esc(h.cn)}" title="${esc(h.cn)}" />` : "";
+        }).join("");
+        const more = heroes.length > 10 ? `<span class="sm-mini-more">+${heroes.length - 10}</span>` : "";
+        const reachTxt = it.kind === "lto_only" ? "全 31 英雄限时特惠" : `${heroes.length} / 31 英雄`;
+        return `
+          <div class="sm-item-card ${isSel ? "selected" : ""}" data-sm-toggle="${esc(it.id)}">
+            <div class="sm-item-top">
+              ${it.icon ? `<img class="sm-item-icon" src="${imgUrl(it.icon)}" alt="${esc(it.cn)}" />` : ""}
+              <div style="min-width:0;flex:1;">
+                <div class="sm-item-name">${esc(it.cn)} <span class="en-inline">${esc(it.en)}</span></div>
+                <div class="sm-item-meta">
+                  ${kindBadge[it.kind] || ""}
+                  ${it.cost ? `<span style="color:var(--tier3);font-weight:700;">${it.cost.toLocaleString()}g</span>` : ""}
+                  <span>${reachTxt}</span>
+                  ${it.lto_global && it.kind !== "lto_only" ? `<span class="sm-src-tag sm-src-lto">限时全员</span>` : ""}
+                </div>
+              </div>
+            </div>
+            ${heroes.length ? `<div class="sm-mini-heroes">${preview}${more}</div>` : `<div style="font-size:11.5px;color:#8ad3ff;">⚡ 仅通过限时特惠栏位全员随机刷新</div>`}
+          </div>
+        `;
+      }).join("");
+
+      $("sm-item-grid").querySelectorAll("[data-sm-toggle]").forEach((card) => {
+        card.addEventListener("click", () => {
+          const id = card.dataset.smToggle;
+          if (smState.selectedItems.includes(id)) {
+            smState.selectedItems = smState.selectedItems.filter((x) => x !== id);
+          } else {
+            smState.selectedItems.push(id);
+          }
+          renderItemView();
+        });
+      });
+    }
+
+    function renderHeroView() {
+      $("sm-hero-picker").innerHTML = DATA.heroes.map((h) => `
+        <button class="sm-hero-btn ${smState.hero === h.slug ? "active" : ""}" data-sm-h="${esc(h.slug)}">
+          <img src="${imgUrl(h.icon)}" alt="${esc(h.cn)}" />
+          <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(h.cn)}</span>
+        </button>
+      `).join("");
+      $("sm-hero-picker").querySelectorAll("[data-sm-h]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          smState.hero = btn.dataset.smH;
+          renderHeroView();
+        });
+      });
+
+      const h = HERO_MAP[smState.hero] || DATA.heroes[0];
+      if (!h) return;
+
+      // Gather key craftable components reachable by this hero
+      const comps = smData.items
+        .filter((it) => it.kind === "component" && (it.via_heroes || {})[h.slug])
+        .sort((a, b) => (b.cost || 0) - (a.cost || 0));
+
+      const mkItemChip = (id, cn, icon, cost, extra) => `
+        <button class="sm-detail-chip" data-sm-jump-item="${esc(id)}" title="点击反查所有能买「${esc(cn)}」的英雄">
+          ${icon ? `<img src="${imgUrl(icon)}" alt="" />` : ""}
+          <span>
+            <strong>${esc(cn)}</strong>
+            ${cost ? `<span class="sub"> ${cost.toLocaleString()}g</span>` : ""}
+            ${extra ? `<span class="sub"> · ${extra}</span>` : ""}
+          </span>
+        </button>
+      `;
+
+      const ltoHtml = (h.lto_upgrades && h.lto_upgrades.length)
+        ? `<div>
+            <h4 class="sm-hero-sec-title">⚡ 专属限时特惠自动升阶（${h.lto_upgrades.length}）</h4>
+            <div class="sm-chip-grid">
+              ${h.lto_upgrades.map((u) => mkItemChip(u.upgrade_id, u.upgrade_cn, u.upgrade_icon, 0, `由 ${esc(u.base_cn)} 升阶`)).join("")}
+            </div>
+          </div>`
+        : "";
+
+      $("sm-hero-detail").innerHTML = `
+        <div class="sm-hero-detail-box">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <img class="hero-banner-img" src="${imgUrl(h.icon)}" alt="${esc(h.cn)}" />
+              <div>
+                <div style="font-size:17px;font-weight:800;color:var(--ink);">${esc(h.cn)} <span style="font-size:13px;color:var(--dim);font-weight:500;">${esc(h.en)}</span></div>
+                <div style="font-size:12.5px;color:var(--muted);margin-top:2px;">
+                  商店大件 <strong>${(h.shop_items || []).length}</strong> · 可合古董 <strong>${(h.shop_antiques || []).length}</strong> · 衍生中间件 <strong>${comps.length}</strong>（点击任意装备可反查其他共有英雄）
+                </div>
+              </div>
+            </div>
+            <button class="btn-ghost" id="sm-hero-open-catalog" style="padding:6px 12px;font-size:12.5px;">去主图鉴看 ${esc(h.cn)} 全部技能与纪念品 →</button>
+          </div>
+
+          <div>
+            <h4 class="sm-hero-sec-title">⚔️ 商店成品大件（${(h.shop_items || []).length}）</h4>
+            <div class="sm-chip-grid">
+              ${(h.shop_items || []).map((x) => mkItemChip(x.id, x.cn, x.icon, x.cost, "")).join("")}
+            </div>
+          </div>
+
+          <div>
+            <h4 class="sm-hero-sec-title">🏺 专属可合古董（${(h.shop_antiques || []).length}）</h4>
+            <div class="sm-chip-grid">
+              ${(h.shop_antiques || []).map((x) => mkItemChip(x.id, x.cn, x.icon, x.cost, "")).join("")}
+            </div>
+          </div>
+
+          ${ltoHtml}
+
+          <div>
+            <h4 class="sm-hero-sec-title">🧩 随合成路线刷出的关键中间件 / 散件（${comps.length}）</h4>
+            <div class="sm-chip-grid">
+              ${comps.map((c) => {
+                const parents = (c.via_heroes[h.slug] || []).slice(0, 2).map((pid) => ITEM_MAP[pid]?.cn || pid).join("/");
+                return mkItemChip(c.id, c.cn, c.icon, c.cost, `→ ${esc(parents)}`);
+              }).join("")}
+            </div>
+          </div>
+        </div>
+      `;
+
+      $("sm-hero-detail").querySelectorAll("[data-sm-jump-item]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          smState.selectedItems = [btn.dataset.smJumpItem];
+          smState.kind = "all";
+          smState.q = "";
+          if ($("sm-q")) $("sm-q").value = "";
+          setMode("item");
+          $("shop-matrix").scrollIntoView({ behavior: "smooth" });
+        });
+      });
+      if ($("sm-hero-open-catalog")) {
+        $("sm-hero-open-catalog").addEventListener("click", () => {
+          state.category = "";
+          state.hero = h.slug;
+          state.entryId = "";
+          state.page = 1;
+          render();
+          $("catalog").scrollIntoView({ behavior: "smooth" });
+        });
+      }
+    }
+
+    // Bind events
+    $("sm-mode-item").addEventListener("click", () => setMode("item"));
+    $("sm-mode-hero").addEventListener("click", () => setMode("hero"));
+    let smTimer = null;
+    $("sm-q").addEventListener("input", () => {
+      clearTimeout(smTimer);
+      smTimer = setTimeout(() => { smState.q = $("sm-q").value; renderItemView(); }, 80);
+    });
+    $("sm-clear").addEventListener("click", () => {
+      smState.q = "";
+      smState.kind = "all";
+      smState.selectedItems = [];
+      $("sm-q").value = "";
+      renderItemView();
+    });
+    document.querySelectorAll("[data-sm-pick]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.smPick;
+        if (!smState.selectedItems.includes(id)) smState.selectedItems = [id];
+        smState.kind = "all";
+        smState.q = "";
+        $("sm-q").value = "";
+        setMode("item");
+      });
+    });
+
+    renderItemView();
   }
 
   init().catch((err) => { $("result-meta").textContent = "加载 catalog.json 失败：" + err.message; });
