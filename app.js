@@ -825,6 +825,7 @@
     document.addEventListener("keydown", (ev) => {
       if (ev.key === "Escape") {
         $("compare-backdrop").classList.remove("open");
+        if ($("wechat-backdrop")) $("wechat-backdrop").classList.remove("open");
         closeDrawer();
       }
     });
@@ -869,6 +870,21 @@
         }
       });
     });
+
+    // WeChat Group QR Modal
+    document.querySelectorAll("[data-open-wechat]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if ($("wechat-backdrop")) $("wechat-backdrop").classList.add("open");
+      });
+    });
+    if ($("close-wechat")) {
+      $("close-wechat").addEventListener("click", () => $("wechat-backdrop").classList.remove("open"));
+    }
+    if ($("wechat-backdrop")) {
+      $("wechat-backdrop").addEventListener("click", (ev) => {
+        if (ev.target === $("wechat-backdrop")) $("wechat-backdrop").classList.remove("open");
+      });
+    }
 
     readURL();
     savePins();

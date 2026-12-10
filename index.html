@@ -55,6 +55,9 @@
             <span class="steam-id-code">359749304</span>
             <span class="steam-copy-hint">点击复制</span>
           </button>
+          <button class="wechat-qr-btn" data-open-wechat title="扫码加入迷幻奇境微信开黑群">
+            <span>💬 扫码进微信开黑群</span>
+          </button>
         </div>
       </div>
 
@@ -961,12 +964,24 @@
   <!-- Footer -->
   <footer id="sources">
     <div class="wrap">
-      <div class="steam-friend-bar" style="margin:0 0 14px;">
-        <span class="steam-friend-text">🎮 <strong>站长 Steam 好友 ID</strong>（欢迎加好友一起打迷幻奇境、交流高难构筑与打法）：</span>
-        <button class="steam-copy-btn" data-copy-steam="359749304" title="点击复制 Steam 好友代码">
-          <span class="steam-id-code">359749304</span>
-          <span class="steam-copy-hint">点击复制</span>
-        </button>
+      <div class="community-footer-row">
+        <div class="steam-friend-bar" style="margin:0;flex:1;">
+          <span class="steam-friend-text">🎮 <strong>站长 Steam 好友 ID</strong>（欢迎加好友一起打迷幻奇境、交流高难构筑与打法）：</span>
+          <button class="steam-copy-btn" data-copy-steam="359749304" title="点击复制 Steam 好友代码">
+            <span class="steam-id-code">359749304</span>
+            <span class="steam-copy-hint">点击复制</span>
+          </button>
+          <button class="wechat-qr-btn" data-open-wechat title="点击放大微信开黑群二维码">
+            <span>💬 放大微信群二维码</span>
+          </button>
+        </div>
+        <div class="footer-qr-card" data-open-wechat title="微信扫一扫加入迷幻奇境开黑群（点击放大）">
+          <img src="art/wechat_group_qr.jpg" alt="迷幻奇境微信开黑群二维码" />
+          <div>
+            <strong style="color:var(--green);font-size:13px;display:block;">💬 微信开黑交流群</strong>
+            <span style="font-size:11.5px;color:var(--muted);">扫码找队友过难 5 / 阿哈利姆</span>
+          </div>
+        </div>
       </div>
       <p style="margin:0 0 6px;color:var(--muted);">
         <strong>数据与美术来源</strong>：本地 Dota 2 <code>pak01_dir.vpk</code> 实时提取 1,360 张官方原版高清图标与简中文本（<code>abilities_schinese.txt</code> / <code>items_schinese.txt</code> / <code>dark_carnival_game_mode_schinese.txt</code> / <code>addon_schinese.txt</code>）+ <code>GameTracking-Dota2</code> <code>c0aed141f6</code>（7022）对比 <code>5cecce2188</code>（7016）精确 Diff。
@@ -1000,6 +1015,23 @@
         <button class="clear-btn" id="close-compare" style="padding:4px 10px;">关闭</button>
       </div>
       <div class="modal-body" id="compare-body"></div>
+    </div>
+  </div>
+
+  <!-- WeChat Group QR Modal -->
+  <div class="modal-backdrop" id="wechat-backdrop">
+    <div class="modal wechat-modal" role="dialog" aria-label="微信开黑群二维码">
+      <div class="modal-head">
+        <strong>💬 扫码加入「迷幻奇境」微信开黑交流群</strong>
+        <button class="clear-btn" id="close-wechat" style="padding:4px 10px;">关闭</button>
+      </div>
+      <div class="modal-body" style="text-align:center;display:grid;gap:12px;justify-items:center;">
+        <div class="wechat-qr-frame">
+          <img src="art/wechat_group_qr.jpg" alt="迷幻奇境微信开黑群二维码" />
+        </div>
+        <div style="font-size:13.5px;color:var(--ink);font-weight:700;">微信扫一扫 · 找队友一起稳过难 5 木偶王 &amp; 隐藏阿哈利姆！</div>
+        <div style="font-size:12px;color:var(--muted);">手机端可长按图片识别二维码 · Steam 好友码：<code>359749304</code></div>
+      </div>
     </div>
   </div>
 
