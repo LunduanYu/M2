@@ -1288,6 +1288,19 @@
           </div>`
         : "";
 
+      const regularIds = new Set([...(h.shop_items || []).map((x) => x.id), ...(h.shop_antiques || []).map((x) => x.id)]);
+      const ltoExtra = smData.items
+        .filter((it) => it.lto_global && !regularIds.has(it.id))
+        .sort((a, b) => (b.cost || 0) - (a.cost || 0));
+      const ltoGlobalHtml = ltoExtra.length
+        ? `<div>
+            <h4 class="sm-hero-sec-title" style="color:#8ad3ff;">🎲 全局限时特惠池也可刷出（${ltoExtra.length} 件 · 全 31 英雄共享）</h4>
+            <div class="sm-chip-grid">
+              ${ltoExtra.map((x) => mkItemChip(x.id, x.cn, x.icon, x.cost, "限时特惠")).join("")}
+            </div>
+          </div>`
+        : "";
+
       $("sm-hero-detail").innerHTML = `
         <div class="sm-hero-detail-box">
           <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
@@ -1318,6 +1331,7 @@
           </div>
 
           ${ltoHtml}
+          ${ltoGlobalHtml}
 
           <div>
             <h4 class="sm-hero-sec-title">🧩 随合成路线刷出的关键中间件 / 散件（${comps.length}）</h4>
