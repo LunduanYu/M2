@@ -519,7 +519,8 @@ details.entry > summary::-webkit-details-marker { display: none; }
   font-size: 22px;
   color: var(--accent, var(--hot));
 }
-.entry-icon-wrap.wide { width: 58px; height: 34px; margin-top: 3px; }
+.entry-icon-wrap.wide { width: 64px; height: 36px; margin-top: 3px; }
+.entry-icon-wrap.item-rect { width: 64px; height: 47px; margin-top: 2px; }
 .entry-icon-wrap.tall { width: 44px; height: 64px; }
 .entry-icon-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
 

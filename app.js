@@ -143,7 +143,7 @@
 
   function iconMarkup(e) {
     const meta = CAT_META[e.category] || { sym: "✦", color: "#ffbd80" };
-    const cls = e.category === "hero" ? "wide" : (e.category === "tarot" && e.icon ? "tall" : "");
+    const cls = e.category === "hero" ? "wide" : (e.category === "antique" || e.category === "item" ? "item-rect" : (e.category === "tarot" && e.icon ? "tall" : ""));
     if (e.icon) {
       return `<div class="entry-icon-wrap ${cls}" style="--accent:${meta.color}">
         <img src="${esc(e.icon)}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${meta.sym}'))">
