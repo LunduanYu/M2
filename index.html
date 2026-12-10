@@ -308,21 +308,20 @@
           </div>
           <ul>
             <li><strong>邪异敌人刷新率直接翻倍（×2）</strong>，正式解锁 <strong>10 种全新高难精英词缀</strong>（禁用波、狂乱光环、死灵复生、腐朽窃力、微光隐身、缠绕之网、爆裂自爆、醉拳、石化凝视、不稳定炸弹）。</li>
-            <li><strong>开启隐藏线</strong>：第 1 关 <strong>25% 概率</strong>刷新新奇遇 <strong>大魔导师·拉比克</strong>，12 关后回访开传送门挑战隐藏第 15 关 <strong>巅峰法师·阿哈利姆</strong>！</li>
             <li>木偶王状态抗性升至 <code>60%</code>，真身滚轮数量与刷出率双翻倍，真身聚光灯附带 <code>50%</code> 减疗。</li>
-            <li>击败难度 5 解锁全英雄挑战成就与无尽疯狂模式。</li>
+            <li>击败难度 5 解锁<strong>全英雄木偶王通关成就</strong>与 <strong>疯魔：6（无尽疯狂模式）</strong>——注意：拉比克隐藏线在难度 5 仍为 <code>0%</code>，须通关后进疯魔：6+ 才开始刷新！</li>
           </ul>
         </article>
 
         <article class="asc-card is-insane">
           <div class="asc-head">
-            <span class="asc-title">无尽疯狂（Insanity Mode）</span>
+            <span class="asc-title">无尽疯狂（疯魔：6+ / Insanity）</span>
             <span class="badge b-new">✨ 7020 新增 · Asc 5+</span>
           </div>
           <ul>
-            <li>每次击败木偶王后，下一局难度<strong>永久 +1、无上限</strong>（组队显示全队最高解锁难度）。</li>
-            <li><strong>无尽平滑缩放公式</strong>：超过难度 5 后，每级增幅按 <code>1/3 (0.333×)</code> 系数平滑递增（每级伤害约 <code>+2%</code> / 血量约 <code>+3%</code>），避免数值瞬间崩坏。</li>
-            <li>木偶王状态抗性最高 <strong>70%</strong>，滚轮单轮伤害 <strong>2,000 纯粹伤</strong>，强烈依赖 <strong>原版法师克星+基础属性宝石</strong> 与 <strong>奥术师护甲</strong> 体系。</li>
+            <li><strong>正式开启阿哈利姆隐藏线（硬性门槛 <code>m_nMinAscensionLevel = 5</code>）</strong>：第 1 关（1-1）休息室 <strong>25% 概率</strong>刷出<strong>拉比克</strong>，买 500g 书留着别吃 → 第 13 关（3-3）必定回访献信物踩板直入隐藏房！</li>
+            <li>每次击败终局 Boss 后，下一局难度<strong>永久 +1、无上限</strong>（组队采用全队最低已解锁疯魔等级）。</li>
+            <li><strong>无尽平滑缩放公式</strong>：超过难度 5 后，每级增幅按 <code>1/3 (0.333×)</code> 系数平滑递增（每级伤害约 <code>+2%</code> / 血量约 <code>+3%</code>），木偶王状态抗性最高 <strong>70%</strong>。</li>
           </ul>
         </article>
       </div>
@@ -350,9 +349,9 @@
         </div>
 
         <div class="meta-card" style="border-color:rgba(206,177,255,0.45);">
-          <h3 style="color:var(--violet);">🔮 隐藏第 15 关 Boss：巅峰法师·阿哈利姆（Aghanim）</h3>
+          <h3 style="color:var(--violet);">🔮 隐藏终局 Boss：巅峰法师·阿哈利姆（Aghanim）</h3>
           <div style="font-size:12.5px;color:var(--muted);display:grid;gap:7px;line-height:1.55;">
-            <div><strong>触发路径：</strong>难度 5（木偶王）及以上 → 第 1 关 <code>25%</code> 偶遇 <strong>拉比克</strong>（可 500g 买阿哈利姆之书 / 250g 买卷轴）→ <strong>12 关后回访</strong>开启传送门直通 <code>combat_15_aghanim</code>！</div>
+            <div><strong>触发路径（实测核实）：</strong>必须 <strong>疯魔：6（Insanity: 6，内部索引 <code>Asc 5</code>）及以上</strong>（前五难度刷新率 <code>0%</code>）→ 第 1 关（1-1）休息室 <code>25%</code> 遇<strong>拉比克</strong>买 <strong>500g 阿哈利姆之书（留着别吃！）</strong>→ 第 13 关（3-3）<strong>100% 必定回访</strong>献书或 4200g 神杖 → 存活队友同踩 2×2 压力板 <code>6.1s</code> 传送直入 <code>combat_15_aghanim</code>（<strong>直接跳过科里奥克奇</strong>）！</div>
             <div class="boss-nums">
               基础面板：<strong>150,000 血</strong> · <strong>65 护甲</strong> · <strong>35% 魔抗</strong> · <strong>1,500–1,750 平A攻击力</strong>（与木偶王不同，阿哈利姆平A极痛！）· <strong>450 高移速</strong>
             </div>
@@ -610,10 +609,132 @@
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <div class="kicker">SECRET STAGE 15 BOSS · CLIENT 7020 REAL DATA</div>
-          <h2>🔮 隐藏 Boss：巅峰法师·阿哈利姆（Aghanim）全技能与应对</h2>
+          <div class="kicker">SECRET ENDGAME BOSS · VERIFIED FROM VDATA &amp; LIBSERVER</div>
+          <h2>🔮 隐藏 Boss：巅峰法师·阿哈利姆（进入条件、双符文成就与全技能应对）</h2>
         </div>
-        <span class="badge b-act2">触发：难度 5+ 第1关 25% 遇拉比克 → 12 关后进传送门</span>
+        <span class="badge b-act2">硬门槛：疯魔：6+（Asc≥5）→ 1-1 遇拉比克买书别吃 → 3-3 献物踩板跳过木偶王</span>
+      </div>
+
+      <!-- Verified 2 Secret Achievements + 5-Step Unlock Flow -->
+      <div class="agh-secret-wrap">
+        <div class="agh-secret-head">
+          <div>
+            <strong style="font-size:16px;color:#cfe0ff;">🗝️ 两条蓝色符文隐藏成就 &amp; 阿哈利姆 5 步完整进入流程</strong>
+            <div style="font-size:12px;color:var(--muted);margin-top:3px;">
+              疯魔：6+ 开局 → 第 1 关休息室遇拉比克（25%）→ 买 500g 书全程别吃 → 第 13 关休息室献书或神杖 → 踩 2×2 压力板 6.1 秒直入（跳过科里奥克奇）
+            </div>
+          </div>
+          <span class="badge b-new">已核验 VData · KV3 · Server 二进制</span>
+        </div>
+
+        <div class="agh-ach-grid">
+          <div class="agh-ach-card">
+            <div class="agh-ach-top">
+              <span class="agh-ach-title">抵达巅峰法师（Reach The Apex Mage）</span>
+              <span class="agh-ach-id">ID 28 · reach_aghanim</span>
+            </div>
+            <p class="agh-ach-desc">通过拉比克远古压力板传送进入隐藏阿哈利姆关卡即可解锁。<strong>哪怕在阿哈利姆房团灭战败，赛后结算依然解锁。</strong></p>
+            <div class="agh-wheel-pill"><strong>全场轮盘 #858</strong>：「我在这里！或者，我在这里？我在你的脑子里！」</div>
+          </div>
+
+          <div class="agh-ach-card">
+            <div class="agh-ach-top">
+              <span class="agh-ach-title">击败巅峰法师（Defeat The Apex Mage）</span>
+              <span class="agh-ach-id">ID 29 · beat_aghanim</span>
+            </div>
+            <p class="agh-ach-desc">在隐藏关击败终极 Boss 阿哈利姆。<strong>击杀他会直接判定整局通关获胜，完全替代原本的科里奥克奇双阶段终局战</strong>，并结算额外隐藏 Boss 齿轮（<code>cogs_secret_boss</code>）。</p>
+            <div class="agh-wheel-pill"><strong>全场轮盘 #859</strong>：<em>"Whew! That was hard! That's a thing I would say if it hadn't been easy!"</em></div>
+          </div>
+        </div>
+
+        <div class="agh-steps">
+          <div class="agh-step">
+            <div class="agh-step-num">01</div>
+            <div>
+              <div class="agh-step-head">
+                <span class="agh-step-title">选择「疯魔：6（Insanity: 6）」或更高难度开局</span>
+                <span class="agh-step-tag">硬性门槛 · m_nMinAscensionLevel = 5</span>
+              </div>
+              <div class="agh-step-body">
+                前五个难度（小丑 / 王牌小丑 / 宫廷小丑 / 花衣小丑 / 木偶王，对应内部索引 <code>0~4</code>）下拉比克刷新概率为 <strong>0%</strong>！必须先通关难度 5「木偶王」，在 <strong>疯魔：6（内部索引 <code>5</code>）及以上</strong> 难度匹配开局。
+              </div>
+            </div>
+          </div>
+
+          <div class="agh-step">
+            <div class="agh-step-num">02</div>
+            <div>
+              <div class="agh-step-head">
+                <span class="agh-step-title">打完第 1 关（关卡 1-1）后，在第一个休息室遇到拉比克</span>
+                <span class="agh-step-tag is-blue">刷新率 25% · m_vecRounds = [1]</span>
+              </div>
+              <div class="agh-step-body">
+                开局地图成功塞入隐藏房（<code>m_bRequiresHiddenRound = true</code>）后，系统按 <strong>25% 概率</strong>将 <img class="agh-inline-ic" src="art/npcs/npc_pointer_icon_rubick.png" alt="拉比克"><strong>拉比克</strong> 固定排在第 1 关打完后的第一个休息室。若第 1 关休息室没见拉比克，说明本局未刷出隐藏线，专刷成就可直接下一把。
+              </div>
+            </div>
+          </div>
+
+          <div class="agh-step">
+            <div class="agh-step-num">03</div>
+            <div>
+              <div class="agh-step-head">
+                <span class="agh-step-title">首次对话：买下 500 金「阿哈利姆之书」并全程留着别吃</span>
+                <span class="agh-step-tag is-green">最省钱路线 · 千万别点使用</span>
+              </div>
+              <div class="agh-step-body">
+                第 1 关休息室的拉比克不收装备，只卖两件消耗品：<strong>阿哈利姆之书（500 金）</strong>与 <strong>阿哈利姆卷轴（250 金，卷轴不能开门）</strong>。队内任意一人买下 500 金的书，<strong>全程不要点击使用</strong>，一直带到第 13 关结束（若漏买或误吃，可用第 4 步方案 B 补救）。
+              </div>
+            </div>
+          </div>
+
+          <div class="agh-step">
+            <div class="agh-step-num">04</div>
+            <div>
+              <div class="agh-step-head">
+                <span class="agh-step-title">打完第 13 关（关卡 3-3）后，向必定回访的拉比克献上信物</span>
+                <span class="agh-step-tag is-green">100% 必定回访 · ReturnDelay = 12</span>
+              </div>
+              <div class="agh-step-body">
+                只要第 1 关见过拉比克，他<strong>必定</strong>在第 13 关打完（终局 Boss 前的最后一个休息室）回访。对话选献上物品（当前简中漏翻，显示英文 <code>"Rather.. curious? What do you offer me?"</code>），建议把信物放在<strong>主物品栏前 6 格</strong>，全队任意一人提交以下任一件即可：
+                <div class="agh-offer-grid">
+                  <div class="agh-offer-card is-rec">
+                    <img src="art/antiques/dark_carnival_tome_of_aghanim.png" alt="阿哈利姆之书">
+                    <div>
+                      <strong style="color:var(--green);font-size:13px;">方案 A：阿哈利姆之书（推荐）</strong>
+                      <div style="font-size:11.5px;color:var(--dim);margin:2px 0;">总成本 500 金 · 未使用状态</div>
+                      <div style="font-size:12px;color:var(--muted);">交出第 1 关买下且未吃掉的阿哈利姆之书，书籍直接消耗并激活隐藏机关。</div>
+                    </div>
+                  </div>
+                  <div class="agh-offer-card">
+                    <img src="art/items/ultimate_scepter_tease2.png" alt="碎裂神杖">
+                    <div>
+                      <strong style="color:var(--tier3);font-size:13px;">方案 B：阿哈利姆神杖（补救）</strong>
+                      <div style="font-size:11.5px;color:var(--dim);margin:2px 0;">4,200 金 · 返还「碎裂神杖」</div>
+                      <div style="font-size:12px;color:var(--muted);">交出神杖后魔力抽干返还<strong>碎裂神杖</strong>（保留 <strong>+10 全属性 / +175 生命 / +175 魔法</strong> 与全部已镶嵌宝石孔位，仅失去神杖技能升级）。</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="agh-step">
+            <div class="agh-step-num">05</div>
+            <div>
+              <div class="agh-step-head">
+                <span class="agh-step-title">存活队友同时踩住 2×2 远古压力板，传送直入隐藏关</span>
+                <span class="agh-step-tag is-blue">6.1 秒下沉传送 · 跳过科里奥克奇</span>
+              </div>
+              <div class="agh-step-body">
+                提交信物后拉比克闪现离去，原地出现 <strong>2×2 共 4 块远古压力板</strong>。当前所有<strong>存活且在线</strong>的玩家同时各站一块（4 人满编踩 4 块；单人或队友阵亡/掉线按存活人数自动缩减，最少 1 块），触发 <strong>6.1 秒</strong>（<code>portal_duration = 6.1</code>）下沉传送直达隐藏房战阿哈利姆。
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="agh-gc-note">
+          <strong>⚠️ 官方匹配结算提醒：</strong>两条隐藏成就均为赛后 GC 签发（EventAction），<strong>必须在官方匹配服务器完成</strong>才能点亮成就与领取语音轮盘；本地自定义房间无法结算成就。另外当前 7022 版本击败阿哈利姆<strong>无额外专属饰品/信使掉落</strong>。
+        </div>
       </div>
 
       <!-- Aghanim Core Stats -->
@@ -873,7 +994,7 @@
         <div class="meta-card">
           <h3>👑 木偶王真形态、阿哈利姆与肉山</h3>
           <ul>
-            <li><strong>隐藏第 15 关</strong>：难度 5+ 第 1 关 25% 遇拉比克，12 关后开传送门挑战<strong>巅峰法师·阿哈利姆</strong>（打碎结晶复活队友）。</li>
+            <li><strong>隐藏终局 Boss（疯魔：6+）</strong>：必须 <strong>疯魔：6（Asc≥5）及以上</strong>，第 1 关（1-1）25% 遇拉比克买 500g 书别吃 → 第 13 关（3-3）必定回访献书或神杖踩 2×2 压力板直通<strong>巅峰法师·阿哈利姆</strong>（跳过科里奥克奇，打碎结晶复活队友）。</li>
             <li><strong>木偶王改动</strong>：独轮车改物理伤；聚光灯对召唤物 2 倍伤；滚轮直接碾碎非英雄单位；真形态新增 <code>Howling Mass</code> 1200 码冲锋。</li>
             <li><strong>肉山防遛狗</strong>：追击过久获得<strong>飞行移动 + 无上限移速</strong>。</li>
             <li><strong>幕间 Boss</strong>：难度 4+ 血量降至 50% 获得专属精英词缀，且魔抗随难度提高。</li>
@@ -946,7 +1067,7 @@
         <div class="build-card">
           <div>
             <h3>3. 奇遇全面正收益</h3>
-            <p>大水花改为 +30/-20 与 +10/-5（白赚属性），憨包与胖墩负面惩罚大幅削弱，老滑头 2 关归还且修好跑路 Bug；难度 5+ 遇拉比克必买 500g 阿哈利姆之书。</p>
+            <p>大水花改为 +30/-20 与 +10/-5（白赚属性），憨包与胖墩负面惩罚大幅削弱，老滑头 2 关归还且修好跑路 Bug；<strong>疯魔：6（难度 6）+</strong> 第 1 关遇拉比克必买 500g 阿哈利姆之书且<strong>全程留着别吃</strong>，第 13 关献书直通阿哈利姆。</p>
           </div>
           <a href="#catalog" data-quick="event_changed">查看奇遇详细改动 →</a>
         </div>
@@ -987,7 +1108,7 @@
         <strong>数据与美术来源</strong>：本地 Dota 2 <code>pak01_dir.vpk</code> 实时提取 1,360 张官方原版高清图标与简中文本（<code>abilities_schinese.txt</code> / <code>items_schinese.txt</code> / <code>dark_carnival_game_mode_schinese.txt</code> / <code>addon_schinese.txt</code>）+ <code>GameTracking-Dota2</code> <code>c0aed141f6</code>（7022）对比 <code>5cecce2188</code>（7016）精确 Diff。
       </p>
       <p style="margin:0;">
-        公开静态站：<strong>迷幻奇境全量图鉴</strong>（Dota 2 暗黑狂欢 / 迷乱奇境 <code>7020–7022</code>，by M2）· 全部 1,360 张游戏原版高清图标随站托管。
+        本地目录：<code></code> · 游戏再次热修后运行 <code>python3 extract_assets.py && python3 build_catalog.py</code> 即可一键更新全图鉴。
       </p>
     </div>
   </footer>
