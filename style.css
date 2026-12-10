@@ -1315,6 +1315,46 @@ details.entry[open] .plus-icon { transform: rotate(45deg); color: var(--hot); }
 .sm-mini-plus { font-size: 10px; color: var(--dim); font-weight: 700; }
 .sm-mini-scroll { font-size: 10.5px; color: var(--tier3); font-weight: 700; }
 
+/* Steam Friend ID Banner */
+.steam-friend-bar {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 7px 12px;
+  background: rgba(138, 211, 255, 0.08);
+  border: 1px solid rgba(138, 211, 255, 0.32);
+  border-radius: 10px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.steam-friend-text { color: var(--ink); }
+.steam-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(16, 13, 25, 0.85);
+  border: 1px solid rgba(138, 211, 255, 0.45);
+  border-radius: 7px;
+  padding: 4px 10px;
+  color: #8ad3ff;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.14s ease;
+}
+.steam-copy-btn:hover { background: rgba(138, 211, 255, 0.16); border-color: #b7e4ff; color: #fff; }
+.steam-id-code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 0.04em; }
+.steam-copy-hint {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: rgba(138, 211, 255, 0.16);
+  color: #b7e4ff;
+}
+
 footer { border-top: 1px solid var(--line); padding: 26px 0 42px; color: var(--dim); font-size: 12.5px; }
 
 @media (max-width: 1040px) {

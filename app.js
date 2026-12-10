@@ -853,6 +853,23 @@
 
     initShopMatrix();
 
+    // One-click copy for Steam Friend ID
+    document.querySelectorAll("[data-copy-steam]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const sid = btn.dataset.copySteam;
+        const hint = btn.querySelector(".steam-copy-hint");
+        try {
+          await navigator.clipboard.writeText(sid);
+          if (hint) {
+            hint.textContent = "已复制 ✓";
+            setTimeout(() => { hint.textContent = "点击复制"; }, 1800);
+          }
+        } catch {
+          window.prompt("复制 Steam 好友代码：", sid);
+        }
+      });
+    });
+
     readURL();
     savePins();
     render();
