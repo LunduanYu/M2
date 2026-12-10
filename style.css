@@ -522,6 +522,8 @@ details.entry > summary::-webkit-details-marker { display: none; }
 .entry-icon-wrap.wide { width: 64px; height: 36px; margin-top: 3px; }
 .entry-icon-wrap.item-rect { width: 64px; height: 47px; margin-top: 2px; }
 .entry-icon-wrap.tall { width: 44px; height: 64px; }
+.entry-icon-wrap.svg-icon { padding: 8px; background: #1d152c; }
+.entry-icon-wrap.svg-icon img { object-fit: contain; filter: drop-shadow(0 0 6px rgba(152, 225, 173, 0.35)); }
 .entry-icon-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
 .entry-main { flex: 1; min-width: 0; padding-right: 30px; }
@@ -645,7 +647,7 @@ details.entry[open] .plus-icon { transform: rotate(45deg); color: var(--hot); }
   cursor: pointer;
 }
 .comp-chip.is-sub-antique:hover { background: var(--panel-2); }
-.comp-chip img { width: 26px; height: 19px; border-radius: 3px; object-fit: cover; background: #0d0a14; }
+.comp-chip img { width: 32px; height: 24px; border-radius: 3px; object-fit: cover; background: #0d0a14; }
 .plus-sep { color: var(--dim); font-weight: 700; font-size: 12px; }
 .recipe-scroll { font-size: 12px; color: var(--hot); font-weight: 700; font-variant-numeric: tabular-nums; }
 .sub-recipe-note {

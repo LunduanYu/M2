@@ -1,5 +1,7 @@
 (() => {
   const PAGE_SIZE = 24;
+  const IMG_VER = "?v=7020v3";
+  const imgUrl = (p) => (p ? `${esc(p)}${IMG_VER}` : "");
 
   const CAT_META = {
     "":         { label: "全部",         sym: "✷", color: "#ffbd80" },
@@ -143,10 +145,12 @@
 
   function iconMarkup(e) {
     const meta = CAT_META[e.category] || { sym: "✦", color: "#ffbd80" };
-    const cls = e.category === "hero" ? "wide" : (e.category === "antique" || e.category === "item" ? "item-rect" : (e.category === "tarot" && e.icon ? "tall" : ""));
+    const isHeroPortrait = e.icon && e.icon.startsWith("art/heroes/");
+    const isSvg = e.icon && e.icon.endsWith(".svg");
+    const cls = isHeroPortrait ? "wide" : ((e.category === "antique" || e.category === "item") && e.icon && !e.icon.includes("affix_") ? "item-rect" : (e.category === "tarot" && e.icon ? "tall" : (isSvg ? "svg-icon" : "")));
     if (e.icon) {
       return `<div class="entry-icon-wrap ${cls}" style="--accent:${meta.color}">
-        <img src="${esc(e.icon)}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${meta.sym}'))">
+        <img src="${imgUrl(e.icon)}" alt="" decoding="async" onerror="this.replaceWith(document.createTextNode('${meta.sym}'))">
       </div>`;
     }
     return `<div class="entry-icon-wrap ${cls}" style="--accent:${meta.color}">${meta.sym}</div>`;
@@ -245,7 +249,7 @@
               }
               return `${idx > 0 ? '<span class="plus-sep">+</span>' : ""}
                 <span class="comp-chip ${isSub ? "is-sub-antique" : ""}" ${isSub ? `data-jump-antique="${esc(c.id)}" title="点击查看 ${esc(c.cn)} 完整配方"` : ""}>
-                  ${c.icon ? `<img src="${esc(c.icon)}" alt="" loading="lazy" onerror="this.style.display='none'">` : ""}
+                  ${c.icon ? `<img src="${imgUrl(c.icon)}" alt="" decoding="async" onerror="this.style.display='none'">` : ""}
                   ${esc(c.cn)}${isSub ? " ↗" : ""}
                 </span>`;
             }).join("");
@@ -379,7 +383,7 @@
 
     const shopChips = (h.shop_items || []).map((it) => `
       <span class="shop-item-chip" title="${esc(it.id)}">
-        ${it.icon ? `<img src="${esc(it.icon)}" alt="" loading="lazy" onerror="this.style.display='none'">` : ""}
+        ${it.icon ? `<img src="${imgUrl(it.icon)}" alt="" decoding="async" onerror="this.style.display='none'">` : ""}
         ${esc(it.cn)}
       </span>`).join("");
 
@@ -387,7 +391,7 @@
       <div class="hero-banner-bar">
         <div class="hero-banner-top">
           <div class="hero-banner-id">
-            <img class="hero-banner-img" src="${esc(h.icon)}" alt="${esc(h.cn)}" />
+            <img class="hero-banner-img" src="${imgUrl(h.icon)}" alt="${esc(h.cn)}" />
             <div>
               <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
                 <strong style="font-size:17px;">${esc(h.cn)}</strong>
@@ -446,7 +450,7 @@
         <div class="relic-hero-index">
           ${DATA.heroes.map((h) => `
             <button class="hero-tile ${h.tag === "NEW" ? "is-new" : h.tag === "ACT2" ? "is-act2" : ""}" data-pick-hero="${esc(h.slug)}">
-              <img class="hero-thumb" src="${esc(h.icon)}" alt="${esc(h.cn)}" loading="lazy">
+              <img class="hero-thumb" src="${imgUrl(h.icon)}" alt="${esc(h.cn)}" decoding="async">
               <div style="min-width:0;">
                 <div class="hero-tile-name">
                   <span>${esc(h.cn)}</span>
@@ -717,7 +721,7 @@
   }
 
   async function init() {
-    const resp = await fetch("catalog.json");
+    const resp = await fetch("catalog.json" + IMG_VER);
     DATA = await resp.json();
 
     DATA.heroes.forEach((h) => { HERO_MAP[h.slug] = h; });
@@ -728,6 +732,7 @@
     });
 
     const s = DATA.summary, c = s.categories;
+    if ($("hero-total-cnt")) $("hero-total-cnt").textContent = s.total.toLocaleString();
     $("st-affixes").textContent = ((c.hero || 0) + (c.souvenir || 0) + (c.item || 0) + (c.eldritch || 0)).toLocaleString();
     $("st-relics").textContent = (c.relic || 0).toLocaleString();
     $("st-antiques").textContent = (c.antique || 0).toLocaleString();
