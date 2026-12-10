@@ -803,9 +803,9 @@
     $("cta-patch").addEventListener("click", () => { state.category = ""; state.hero = ""; state.q = ""; state.entryId = ""; state.patchOnly = true; state.page = 1; render(); $("catalog").scrollIntoView({ behavior: "smooth" }); });
     $("cta-antiques").addEventListener("click", () => { state.category = "antique"; state.hero = ""; state.q = ""; state.entryId = ""; state.patchOnly = false; state.page = 1; render(); $("catalog").scrollIntoView({ behavior: "smooth" }); });
     $("cta-relics").addEventListener("click", () => { state.category = "relic"; state.hero = ""; state.q = ""; state.entryId = ""; state.patchOnly = false; state.page = 1; render(); $("catalog").scrollIntoView({ behavior: "smooth" }); });
-    $("nav-relics").addEventListener("click", (ev) => { ev.preventDefault(); $("cta-relics").click(); });
-    $("nav-antiques").addEventListener("click", (ev) => { ev.preventDefault(); $("cta-antiques").click(); });
-    $("nav-events").addEventListener("click", (ev) => { ev.preventDefault(); applyQuick("event_changed"); });
+    if ($("nav-relics")) $("nav-relics").addEventListener("click", (ev) => { ev.preventDefault(); $("cta-relics").click(); });
+    if ($("nav-antiques")) $("nav-antiques").addEventListener("click", (ev) => { ev.preventDefault(); $("cta-antiques").click(); });
+    if ($("nav-events")) $("nav-events").addEventListener("click", (ev) => { ev.preventDefault(); applyQuick("event_changed"); });
     document.querySelectorAll("[data-quick]").forEach((el) => {
       el.addEventListener("click", (ev) => { ev.preventDefault(); applyQuick(el.dataset.quick); });
     });

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>M2 · 迷幻奇境 7020 全量强化与古董图鉴</title>
-  <meta name="description" content="Dota 2 暗黑狂欢·迷幻奇境 ClientVersion 7020 全量图鉴：1,187 条强化、古董配方、31 英雄纪念品、奇遇与木偶王真身完整攻略。" />
+  <meta name="description" content="Dota 2 暗黑狂欢·迷幻奇境 ClientVersion 7020 全量图鉴：1,187 条强化、古董配方、31 英雄纪念品、难度 4/5 无尽、隐藏 Boss 阿哈利姆与木偶王真身完整攻略。" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -20,7 +20,7 @@
         <a href="#catalog">查图鉴</a>
         <a href="#catalog" id="nav-relics">英雄纪念品</a>
         <a href="#catalog" id="nav-antiques">古董配方</a>
-        <a href="#catalog" id="nav-events">奇遇改动</a>
+        <a href="#difficulty-guide">🔥 难度4/5 & 阿哈利姆</a>
         <a href="#boss-guide">👑 木偶王攻略</a>
         <a href="#patch7020">刷新计算器</a>
       </nav>
@@ -161,6 +161,133 @@
       <div class="meta-bar" style="margin-top:18px;">
         <div id="result-meta-bottom"></div>
         <div class="pager" id="pager-bottom"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Difficulty 1-5, Insanity & Hidden Boss Aghanim -->
+  <section class="sec" id="difficulty-guide">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="kicker">DIFFICULTY 1–5 · INSANITY · SECRET BOSS AGHANIM</div>
+          <h2>🔥 难度 1~5（含 7020 新增难度 4/5）、无尽疯狂 & 隐藏 Boss 阿哈利姆</h2>
+        </div>
+        <span class="badge b-new">全量解包自 dark_carnival_game_mode.vdata</span>
+      </div>
+
+      <!-- 6-Tier Difficulty Progression Cards -->
+      <div class="asc-grid">
+        <article class="asc-card">
+          <div class="asc-head">
+            <span class="asc-title">难度 1 · 小丑（Clown）</span>
+            <span class="badge b-act2">入门 · Asc 0</span>
+          </div>
+          <ul>
+            <li>前 3 关敌人数量 <strong>-10%</strong>，撤离洪水不升级。</li>
+            <li>肉山基础移速降为 <code>200</code>。</li>
+            <li>每过关自动刷新全部技能 CD，圣坛回满状态。</li>
+          </ul>
+        </article>
+
+        <article class="asc-card">
+          <div class="asc-head">
+            <span class="asc-title">难度 2 · 弄臣（Jester）</span>
+            <span class="badge b-act2">进阶 · Asc 1</span>
+          </div>
+          <ul>
+            <li><strong>过关不再自动刷新技能 CD</strong>，圣坛不再回满血蓝。</li>
+            <li>每升 1 级难度：齿轮收益 <strong>+10%</strong>、买命加价 <strong>+100g</strong>、敌人伤害 <strong>+6%</strong> / 血量 <strong>+9%</strong>。</li>
+            <li>近战英雄自带格挡每级难度额外 <code>+1</code>。</li>
+          </ul>
+        </article>
+
+        <article class="asc-card">
+          <div class="asc-head">
+            <span class="asc-title">难度 3 · 魔术师（Magician）</span>
+            <span class="badge b-chg">邪异开启 · Asc 2</span>
+          </div>
+          <ul>
+            <li><strong>邪异（Eldritch）宝石与邪异纪念品</strong>正式开始刷出。</li>
+            <li>高额正面收益伴随邪异负面诅咒，推荐善用 7020 新工具 <strong>邪异净化工具</strong> 定点洗除副作用。</li>
+            <li>精英怪刷新期望：每幕 <code>[0.8, 2.0, 3.2]</code> 只。</li>
+          </ul>
+        </article>
+
+        <article class="asc-card is-d4">
+          <div class="asc-head">
+            <span class="asc-title">难度 4 · 花衣小丑（Harlequin）</span>
+            <span class="badge b-new">✨ 7020 新增 · Asc 3</span>
+          </div>
+          <ul>
+            <li><strong>解锁真身木偶王（True Form Cogliacci）</strong>！且木偶王状态抗性升至 <code>50%</code>。</li>
+            <li><strong>幕间 Boss 血量降至 50% 时激活专属精英词缀</strong>（详见下方 6 大幕间 Boss 词缀池表）。</li>
+            <li>高难度 Boss <strong>魔法抗性缩放大幅增强</strong>，物理破甲核心收益显著上升。</li>
+            <li>精英怪刷新期望升至 <code>[1.2, 2.5, 3.8]</code> 只，每关肉山 30s 后 <code>4×</code> 加速、60s 后<strong>飞行 + 8× 加速</strong>。</li>
+          </ul>
+        </article>
+
+        <article class="asc-card is-d5">
+          <div class="asc-head">
+            <span class="asc-title">难度 5 · 木偶王（Puppet King）</span>
+            <span class="badge b-new">✨ 7020 新增 · Asc 4</span>
+          </div>
+          <ul>
+            <li><strong>邪异敌人刷新率直接翻倍（×2）</strong>，正式解锁 <strong>10 种全新高难精英词缀</strong>（禁用波、狂乱光环、死灵复生、腐朽窃力、微光隐身、缠绕之网、爆裂自爆、醉拳、石化凝视、不稳定炸弹）。</li>
+            <li><strong>开启隐藏线</strong>：第 1 关 <strong>25% 概率</strong>刷新新奇遇 <strong>大魔导师·拉比克</strong>，12 关后回访开传送门挑战隐藏第 15 关 <strong>巅峰法师·阿哈利姆</strong>！</li>
+            <li>木偶王状态抗性升至 <code>60%</code>，真身滚轮数量与刷出率双翻倍，真身聚光灯附带 <code>50%</code> 减疗。</li>
+            <li>击败难度 5 解锁全英雄挑战成就与无尽疯狂模式。</li>
+          </ul>
+        </article>
+
+        <article class="asc-card is-insane">
+          <div class="asc-head">
+            <span class="asc-title">无尽疯狂（Insanity Mode）</span>
+            <span class="badge b-new">✨ 7020 新增 · Asc 5+</span>
+          </div>
+          <ul>
+            <li>每次击败木偶王后，下一局难度<strong>永久 +1、无上限</strong>（组队显示全队最高解锁难度）。</li>
+            <li><strong>无尽平滑缩放公式</strong>：超过难度 5 后，每级增幅按 <code>1/3 (0.333×)</code> 系数平滑递增（每级伤害约 <code>+2%</code> / 血量约 <code>+3%</code>），避免数值瞬间崩坏。</li>
+            <li>木偶王状态抗性最高 <strong>70%</strong>，滚轮单轮伤害 <strong>2,000 纯粹伤</strong>，强烈依赖 <strong>原版法师克星+基础属性宝石</strong> 与 <strong>奥术师护甲</strong> 体系。</li>
+          </ul>
+        </article>
+      </div>
+
+      <!-- Two-Column Deep Dive: Boss 50% Elite Pools + Hidden Boss Aghanim -->
+      <div class="boss-skills-grid">
+        <div class="meta-card">
+          <h3>⚡ 难度 4+ 幕间 Boss 50% 血量专属精英词缀池</h3>
+          <p style="font-size:12.5px;color:var(--muted);margin:0 0 10px;">
+            7020 新增定制化词缀池（<code>m_mapBossEliteTypes</code>）：所有幕间 Boss 血量压到 <strong>50%</strong> 时自动触发对应池内精英词缀（流星砸伤已由 25% 加强至 <strong>50%</strong>！）：
+          </p>
+          <table class="boss-elite-table">
+            <thead>
+              <tr><th>幕间 Boss</th><th>50% 血量可能激活的精英词缀</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>巫妖自动机</strong></td><td>震击闪电 · 烈焰灼烧 · 寒冰减速 · 陨石天降</td></tr>
+              <tr><td><strong>帕格纳自动机</strong></td><td>震击闪电 · 寒冰减速 · 陨石天降</td></tr>
+              <tr><td><strong>噬魂鬼 / 变体精灵 / 斯温 / 潮汐</strong></td><td>极速 · 震击闪电 · 烈焰灼烧 · 寒冰减速 · 陨石天降 · 闪烁瞬移</td></tr>
+            </tbody>
+          </table>
+          <div style="margin-top:10px;">
+            <a class="boss-item-chip" href="?category=elite&patch=1#catalog">查看全部 10 种难度 5 新精英词缀 ↗</a>
+          </div>
+        </div>
+
+        <div class="meta-card" style="border-color:rgba(206,177,255,0.45);">
+          <h3 style="color:var(--violet);">🔮 隐藏第 15 关 Boss：巅峰法师·阿哈利姆（Aghanim）</h3>
+          <div style="font-size:12.5px;color:var(--muted);display:grid;gap:7px;line-height:1.55;">
+            <div><strong>触发路径：</strong>难度 5（木偶王）及以上 → 第 1 关 <code>25%</code> 偶遇 <strong>拉比克</strong>（可 500g 买阿哈利姆之书 / 250g 买卷轴）→ <strong>12 关后回访</strong>开启传送门直通 <code>combat_15_aghanim</code>！</div>
+            <div class="boss-nums">
+              基础面板：<strong>150,000 血</strong> · <strong>65 护甲</strong> · <strong>35% 魔抗</strong> · <strong>1,500–1,750 平A攻击力</strong>（与木偶王不同，阿哈利姆平A极痛！）· <strong>450 高移速</strong>
+            </div>
+            <div><strong>核心技能组：</strong>法杖激光射线（<code>staff_beams</code>）、瞬移闪现（<code>blink</code>）、法术长矛（<code>spear</code>）、召唤传送门出 <code>Shard Golem</code>（1900血 / 25甲 / 1225攻）、<strong>偷取技能（<code>spell_swap</code>，打碎 10 血法术碎片取回技能）</strong>、以及<strong>结晶复活机制</strong>（队友阵亡被封进结晶，打碎结晶立即复活！）。</div>
+            <div class="boss-counter">
+              <strong>✅ 应对要点：</strong>① 因为阿哈利姆有 1750 高额平A，除<strong>法师克星/BKB</strong>外必须配<strong>高护甲/闪避（强袭、朱红长袍、蝴蝶）</strong>；② 技能被偷或队友变结晶时全队秒点碎片；③ 同样 65 点护甲，物理队必带<strong>黯灭/守望者凝视</strong>。
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>

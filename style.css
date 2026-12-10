@@ -818,6 +818,38 @@ details.entry[open] .plus-icon { transform: rotate(45deg); color: var(--hot); }
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
 }
+.asc-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 13px;
+  margin-bottom: 16px;
+}
+.asc-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 15px 16px;
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+.asc-card.is-d4 { border-top: 3px solid var(--hot); }
+.asc-card.is-d5 { border-top: 3px solid var(--red); }
+.asc-card.is-insane { border-top: 3px solid var(--violet); }
+.asc-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.asc-title { font-weight: 800; font-size: 15px; color: var(--ink); }
+.asc-card ul { margin: 0; padding-left: 17px; display: grid; gap: 5px; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+.boss-elite-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+.boss-elite-table th, .boss-elite-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+.boss-elite-table th { color: var(--hot); font-weight: 700; }
 .boss-item-chip {
   display: inline-flex;
   align-items: center;
@@ -941,6 +973,7 @@ footer { border-top: 1px solid var(--line); padding: 26px 0 42px; color: var(--d
   .boss-stats-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .boss-skills-grid { grid-template-columns: 1fr; }
   .boss-items-grid { grid-template-columns: 1fr; }
+  .asc-grid { grid-template-columns: 1fr; }
   .calc-results { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 680px) {
