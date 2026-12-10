@@ -1,6 +1,6 @@
 (() => {
   const PAGE_SIZE = 24;
-  const IMG_VER = "?v=7022v2";
+  const IMG_VER = "?v=7022v3";
   const imgUrl = (p) => (p ? `${esc(p)}${IMG_VER}` : "");
 
   const CAT_META = {
@@ -867,6 +867,114 @@
 
     const ITEM_MAP = {};
     smData.items.forEach((it) => { ITEM_MAP[it.id] = it; });
+    const COMP_META = smData.comp_meta || {};
+
+    function compInfo(cid) {
+      return COMP_META[cid] || ITEM_MAP[cid] || { cn: cid.replace("item_dc_", "").replace("item_", ""), icon: "", cost: 0, recipes: [] };
+    }
+
+    function recipePlainText(iid) {
+      const m = compInfo(iid);
+      if (!m.recipes || !m.recipes.length) return "基础散件（商店直接购买）";
+      return m.recipes.map((r) => {
+        const parts = r.comps.map((c) => {
+          const cm = compInfo(c);
+          return `${cm.cn}${cm.cost ? `(${cm.cost}g)` : ""}`;
+        });
+        if (r.scroll_cost > 0) parts.push(`图纸(${r.scroll_cost}g)`);
+        return parts.join(" + ");
+      }).join(" 或 ");
+    }
+
+    function renderRecipeBox(it) {
+      const recs = it.recipes || [];
+      const buildsInto = it.builds_into || [];
+      const recLines = recs.length
+        ? recs.map((r, rIdx) => {
+            const compHtml = r.comps.map((cid) => {
+              const cm = compInfo(cid);
+              const clickable = Boolean(ITEM_MAP[cid]);
+              return `<span class="sm-rec-comp ${clickable ? "clickable" : ""}" ${clickable ? `data-sm-jump="${esc(cid)}" title="点击查看「${esc(cm.cn)}」的合成与可用英雄"` : ""}>
+                ${cm.icon ? `<img src="${imgUrl(cm.icon)}" alt="" />` : ""}
+                <span>${esc(cm.cn)}</span>
+                ${cm.cost ? `<span class="sm-rec-cost">${cm.cost.toLocaleString()}g</span>` : ""}
+              </span>`;
+            }).join(`<span class="sm-rec-plus">+</span>`);
+
+            const scrollHtml = r.scroll_cost > 0
+              ? `<span class="sm-rec-plus">+</span><span class="sm-rec-comp sm-rec-scroll"><img src="${imgUrl("art/items/recipe.png")}" alt="" /><span>图纸</span><span class="sm-rec-cost">${r.scroll_cost.toLocaleString()}g</span></span>`
+              : `<span class="sm-rec-noscroll">无需图纸</span>`;
+
+            // Sub-recipes for craftable first-level components (deduped)
+            const seenSub = new Set();
+            const subRows = [];
+            r.comps.forEach((cid) => {
+              if (seenSub.has(cid)) return;
+              seenSub.add(cid);
+              const cm = compInfo(cid);
+              if (cm.recipes && cm.recipes.length) {
+                const sr = cm.recipes[0];
+                const sp = sr.comps.map((sc) => {
+                  const scm = compInfo(sc);
+                  return `<span class="sm-sub-chip">${scm.icon ? `<img src="${imgUrl(scm.icon)}" alt="" />` : ""}${esc(scm.cn)}${scm.cost ? ` <em>${scm.cost}g</em>` : ""}</span>`;
+                }).join(`<span class="sm-rec-plus">+</span>`);
+                const ssc = sr.scroll_cost > 0 ? `<span class="sm-rec-plus">+</span><span class="sm-sub-chip">图纸 <em>${sr.scroll_cost}g</em></span>` : "";
+                subRows.push(`<div class="sm-sub-row"><span class="sm-sub-lead">↳ ${esc(cm.cn)}：</span>${sp}${ssc}</div>`);
+              }
+            });
+
+            return `
+              <div class="sm-rec-line">
+                ${recs.length > 1 ? `<span class="sm-rec-alt">路线${rIdx + 1}</span>` : ""}
+                <div class="sm-rec-flow">${compHtml}${scrollHtml}</div>
+              </div>
+              ${subRows.length ? `<div class="sm-sub-wrap">${subRows.join("")}</div>` : ""}
+            `;
+          }).join("")
+        : `<div class="sm-rec-base">基础散件 · 商店直接购买（无需合成）</div>`;
+
+      const intoHtml = buildsInto.length
+        ? `<div class="sm-into-row">
+            <span class="sm-sub-lead">⬆️ 可合成：</span>
+            ${buildsInto.map((bid) => {
+              const bm = compInfo(bid);
+              return `<button class="sm-into-chip" data-sm-jump="${esc(bid)}">
+                ${bm.icon ? `<img src="${imgUrl(bm.icon)}" alt="" />` : ""}
+                <span>${esc(bm.cn)}</span>
+                ${bm.cost ? `<span class="sm-rec-cost">${bm.cost.toLocaleString()}g</span>` : ""}
+              </button>`;
+            }).join("")}
+          </div>`
+        : "";
+
+      return `
+        <div class="sm-recipe-box">
+          <div class="sm-recipe-head">
+            ${it.icon ? `<img src="${imgUrl(it.icon)}" alt="" />` : ""}
+            <strong>${esc(it.cn)}</strong>
+            <span class="en-inline">${esc(it.en)}</span>
+            ${it.cost ? `<span class="sm-recipe-total">总价 ${it.cost.toLocaleString()}g</span>` : ""}
+            <span class="sm-recipe-tag">7.42 合成路线</span>
+          </div>
+          ${recLines}
+          ${intoHtml}
+        </div>
+      `;
+    }
+
+    function renderMiniRecipeStrip(it) {
+      if (!it.recipes || !it.recipes.length) return "";
+      const r0 = it.recipes[0];
+      const icons = r0.comps.map((cid) => {
+        const cm = compInfo(cid);
+        return cm.icon
+          ? `<img class="sm-mini-comp" src="${imgUrl(cm.icon)}" alt="${esc(cm.cn)}" title="${esc(cm.cn)}${cm.cost ? ` (${cm.cost}g)` : ""}" />`
+          : `<span class="sm-mini-more">${esc(cm.cn)}</span>`;
+      }).join(`<span class="sm-mini-plus">+</span>`);
+      const sc = r0.scroll_cost > 0 ? `<span class="sm-mini-plus">+</span><span class="sm-mini-scroll" title="图纸 ${r0.scroll_cost}g">📜${r0.scroll_cost}</span>` : "";
+      const alt = it.recipes.length > 1 ? `<span class="sm-mini-more">(${it.recipes.length}路线)</span>` : "";
+      return `<div class="sm-mini-rec" title="合成：${esc(recipePlainText(it.id))}"><span class="sm-mini-rec-lbl">合成</span>${icons}${sc}${alt}</div>`;
+    }
 
     const smState = {
       mode: "item", // "item" | "hero"
@@ -985,6 +1093,8 @@
           }).join("")}</div>`
         : `<div style="color:#ff9e9e;font-size:13px;padding:6px 2px;">没有单一英雄的常规商店池同时包含以上全部 ${selObjs.length} 件装备（可点击上方装备标签移除其中一件再查）。</div>`;
 
+      const recipesHtml = `<div class="sm-recipes-stack">${selObjs.map((it) => renderRecipeBox(it)).join("")}</div>`;
+
       panel.innerHTML = `
         <div class="sm-sel-panel">
           <div class="sm-sel-head">
@@ -995,10 +1105,22 @@
             </div>
             <button class="clear-btn" id="sm-unpick-all" style="padding:4px 10px;font-size:12px;">清空选中</button>
           </div>
+          ${recipesHtml}
           ${ltoGlobalNames.length ? `<div style="font-size:12px;color:#8ad3ff;">⚡ 提示：<strong>${esc(ltoGlobalNames.join("、"))}</strong> 同时位于「限时特惠全员池」，除下列常规商店池英雄外，其余英雄也有概率在限时特惠栏刷到。</div>` : ""}
           ${heroesHtml}
         </div>
       `;
+
+      panel.querySelectorAll("[data-sm-jump]").forEach((el) => {
+        el.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          const targetId = el.dataset.smJump;
+          if (ITEM_MAP[targetId]) {
+            smState.selectedItems = [targetId];
+            renderItemView();
+          }
+        });
+      });
 
       panel.querySelectorAll("[data-sm-unpick]").forEach((btn) => {
         btn.addEventListener("click", () => {
@@ -1069,6 +1191,7 @@
                 </div>
               </div>
             </div>
+            ${renderMiniRecipeStrip(it)}
             ${heroes.length ? `<div class="sm-mini-heroes">${preview}${more}</div>` : `<div style="font-size:11.5px;color:#8ad3ff;">⚡ 仅通过限时特惠栏位全员随机刷新</div>`}
           </div>
         `;
@@ -1110,7 +1233,7 @@
         .sort((a, b) => (b.cost || 0) - (a.cost || 0));
 
       const mkItemChip = (id, cn, icon, cost, extra) => `
-        <button class="sm-detail-chip" data-sm-jump-item="${esc(id)}" title="点击反查所有能买「${esc(cn)}」的英雄">
+        <button class="sm-detail-chip" data-sm-jump-item="${esc(id)}" title="合成：${esc(recipePlainText(id))}｜点击查看完整合成路线 & 反查共有英雄">
           ${icon ? `<img src="${imgUrl(icon)}" alt="" />` : ""}
           <span>
             <strong>${esc(cn)}</strong>
