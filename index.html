@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>M2 · 迷幻奇境 7020 全量强化与古董图鉴</title>
-  <meta name="description" content="Dota 2 暗黑狂欢·迷幻奇境 ClientVersion 7020 全量图鉴：1,187 条强化、古董配方、31 英雄纪念品、奇遇与精英词缀，含 7020 逐项变动对比。" />
+  <meta name="description" content="Dota 2 暗黑狂欢·迷幻奇境 ClientVersion 7020 全量图鉴：1,187 条强化、古董配方、31 英雄纪念品、奇遇与木偶王真身完整攻略。" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -21,8 +21,8 @@
         <a href="#catalog" id="nav-relics">英雄纪念品</a>
         <a href="#catalog" id="nav-antiques">古董配方</a>
         <a href="#catalog" id="nav-events">奇遇改动</a>
+        <a href="#boss-guide">👑 木偶王攻略</a>
         <a href="#patch7020">刷新计算器</a>
-        <a href="#builds">构筑思路</a>
       </nav>
       <div class="top-actions">
         <button class="icon-pill-btn" id="toggle-en" aria-pressed="false" title="显示或隐藏英文原名与英文说明对照">中 / EN</button>
@@ -45,6 +45,7 @@
         <div class="hero-actions">
           <button class="btn-primary" id="cta-patch">✨ 只看 7020 新增与改动 (<span id="cta-patch-cnt">305</span>)</button>
           <button class="btn-ghost" id="cta-antiques">🏺 古董合成树</button>
+          <a class="btn-ghost" href="#boss-guide">👑 木偶王 & 真身攻略</a>
           <button class="btn-ghost" id="cta-relics">🧙 按 31 英雄查全池</button>
         </div>
       </div>
@@ -160,6 +161,245 @@
       <div class="meta-bar" style="margin-top:18px;">
         <div id="result-meta-bottom"></div>
         <div class="pager" id="pager-bottom"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Boss Guide: Puppet King & True Form -->
+  <section class="sec" id="boss-guide">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="kicker">BOSS DOSSIER · CLIENT 7020 REAL DATA</div>
+          <h2>👑 木偶王（科里奥克奇）& 第 4/5 幕真身全解析与应对</h2>
+        </div>
+        <span class="badge b-new">来源：npc_units_custom.txt + npc_abilities_cogliacci_boss.txt</span>
+      </div>
+
+      <!-- Boss Core Stats Panel -->
+      <div class="boss-hero-card">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+          <div>
+            <strong style="font-size:17px;color:var(--ink);">木偶王 · 科里奥克奇（Cogliacci, The Puppet King / True Form）</strong>
+            <div style="font-size:12.5px;color:var(--muted);margin-top:2px;">
+              关卡：<code>combat_16_cogliacci</code> / 真身 <code>combat_16_cogliacci_transformed</code> · 免疫全部硬控（<code>absolute_no_cc</code>）· 15% 血量触发狂暴滚轮阶段
+            </div>
+          </div>
+          <span class="badge b-chg">核心弱点：0 平A · 100% 技能伤害！</span>
+        </div>
+
+        <div class="boss-stats-grid">
+          <div class="boss-stat-box">
+            <div class="bv">150,000+</div>
+            <div class="bk">基础血量（随难度大幅缩放；真身战分两阶段切血）</div>
+          </div>
+          <div class="boss-stat-box">
+            <div class="bv" style="color:var(--red);">65 护甲</div>
+            <div class="bk">约 80% 物理减伤！物理核必须配强破甲</div>
+          </div>
+          <div class="boss-stat-box">
+            <div class="bv" style="color:var(--blue);">35% + 缩放</div>
+            <div class="bk">基础魔抗（7020 高难额外魔抗大幅提升）</div>
+          </div>
+          <div class="boss-stat-box">
+            <div class="bv" style="color:var(--green);">0 平A</div>
+            <div class="bk"><code>AttackDamage=0</code>，全部伤害均来自技能</div>
+          </div>
+          <div class="boss-stat-box">
+            <div class="bv" style="color:var(--violet);">20% → 70%</div>
+            <div class="bk">状态抗性（难度 1→5→无尽：20/30/40/50/60/70%）</div>
+          </div>
+          <div class="boss-stat-box">
+            <div class="bv">275 / 650</div>
+            <div class="bk">本体移速 275 · 变身魔物冲锋移速 650</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- All 8 Abilities Breakdown -->
+      <div class="boss-skills-grid">
+        <article class="boss-skill-card is-lethal">
+          <div class="boss-skill-head">
+            <span class="boss-skill-name">1. 奇迹滚轮 · Wheel of Wonder（最致命！）</span>
+            <div style="display:flex;gap:5px;">
+              <span class="dmg-badge dmg-pure">纯粹伤害</span>
+              <span class="dmg-badge dmg-pure">穿 BKB</span>
+            </div>
+          </div>
+          <div class="boss-nums">
+            单轮伤害：<strong>1500 / 1600 / 1700 / 1800 / 1900 / 2000</strong> · 轮速 650→800 · 半径 70 · 间距 150 · 每次施放数量 +8% · 7020 改动：直接碾碎非英雄召唤物且不再从底边发动
+          </div>
+          <div class="boss-trueform-note">
+            <strong>🔥 真身形态变化：</strong><code>transformed_wheels_pct = +100%</code>、<code>transformed_spawn_rate_pct = +100%</code> — 滚轮数量与刷出频率直接<strong>翻倍（×2）</strong>！
+          </div>
+          <div class="boss-counter">
+            <strong>✅ 应对方式：</strong>唯一穿 BKB 的纯粹伤！① 用<strong>原版法师克星+基础属性宝石</strong>直接削减其纯粹技能伤；② 开<strong>奥术师护甲</strong>纯粹护盾硬吃；③ 站中远距离看缝隙横向走位，封路时用<strong>风之杖 / 跳刀 / 原力靴 / 沧海法杖</strong>躲避。
+          </div>
+        </article>
+
+        <article class="boss-skill-card is-trueform">
+          <div class="boss-skill-head">
+            <span class="boss-skill-name">2. 虚弱药剂 · Weak Man Tonic（真身新机制）</span>
+            <div style="display:flex;gap:5px;">
+              <span class="dmg-badge dmg-debuff">强力减益</span>
+              <span class="dmg-badge dmg-mag">不穿 BKB</span>
+            </div>
+          </div>
+          <div class="boss-nums">
+            弹道速 1200 · 击退 500 码 · 体型缩小 50% · <strong>最大生命值 -30% ~ -55%</strong> · <strong>伤害输出 -30% ~ -55%</strong> · 地面药剂罐 <code>weak_man_tonic_vessel</code>
+          </div>
+          <div class="boss-trueform-note">
+            <strong>🔥 真身威胁：</strong>高难下直接砍掉一半血量上限和一半输出，吃到后极易被其他技能一招秒杀。
+          </div>
+          <div class="boss-counter">
+            <strong>✅ 应对方式：</strong><strong>不穿 BKB！</strong>看到 1200 速药剂瓶飞来第一时间横移/跳刀躲避或开 <strong>BKB</strong> 免疫；若场上有药剂罐/召唤物第一时间集火清掉，被砸中后立刻保命撤出伤害区。
+          </div>
+        </article>
+
+        <article class="boss-skill-card is-trueform">
+          <div class="boss-skill-head">
+            <span class="boss-skill-name">3. 聚光灯 · Spotlight</span>
+            <div style="display:flex;gap:5px;">
+              <span class="dmg-badge dmg-mag">魔法伤害</span>
+              <span class="dmg-badge dmg-mag">不穿 BKB</span>
+            </div>
+          </div>
+          <div class="boss-nums">
+            光圈半径：<strong>305 → 230</strong>（越来越小！）· 出圈每秒扣 <strong>31% → 41% 最大生命</strong> + 120~170 DPS · 移动速 220→300 · 3 道勾子伤害 <strong>1800 → 2550</strong>（7020：对召唤物 2 倍伤）
+          </div>
+          <div class="boss-trueform-note">
+            <strong>🔥 真身形态变化：</strong><code>transformed_spotlight_heal_reduction_pct = 50%</code> — 真身聚光灯期间自带<strong>50% 治疗削弱</strong>，切忌出圈硬扛！
+          </div>
+          <div class="boss-counter">
+            <strong>✅ 应对方式：</strong>高移速紧跟光圈中心（<strong>原力靴 +115 移速 / 迅疾闪光 / 埃玛科之靴</strong>极香），在圈内小步躲 3 道 175 宽勾子；实在跟不上时立刻开 <strong>BKB</strong> 抵挡黑暗掉血与勾子。
+          </div>
+        </article>
+
+        <article class="boss-skill-card is-lethal">
+          <div class="boss-skill-head">
+            <span class="boss-skill-name">4. 独轮车冲锋 · Unicycle Move</span>
+            <div style="display:flex;gap:5px;">
+              <span class="dmg-badge dmg-phy">物理伤害 (7020改)</span>
+              <span class="dmg-badge dmg-debuff">百分比流血</span>
+            </div>
+          </div>
+          <div class="boss-nums">
+            冲撞伤害：<strong>1820 → 3120</strong>（速度 1300→1800，每次施放速度与伤害各 +4%）· 毒云 450~700/s (-35移速) · 飞刀 850~1100 伤 + <strong>4秒×(4%~6.5%最大血)流血</strong>
+          </div>
+          <div class="boss-counter">
+            <strong>✅ 应对方式：</strong>7020 由纯粹改为<strong>物理伤害</strong>，高护甲/<strong>强袭/赤红甲/朱红长袍/原版法师克星</strong>都能大幅减伤！垂直于冲锋线走位，远离毒云，中流血后用<strong>高吸血（复仇者之斧/撒旦）</strong>或<strong>原力靴驱散</strong>回稳。
+          </div>
+        </article>
+
+        <article class="boss-skill-card">
+          <div class="boss-skill-head">
+            <span class="boss-skill-name">5. 训兽鞭击 · Whip</span>
+            <div style="display:flex;gap:5px;">
+              <span class="dmg-badge dmg-mag">魔法伤害</span>
+              <span class="dmg-badge dmg-mag">不穿 BKB</span>
+            </div>
+          </div>
+          <div class="boss-nums">
+            伤害：<strong>2100 / 2300 / 2500 / 2700 / 2900 / 3100</strong> · 每轮 3 鞭 + 3 次裂隙爆裂 · 附带 <strong>0.75s → 1.1s 恐惧</strong> · 每次施放范围持续扩大（最高 ×4 倍）
+          </div>
+          <div class="boss-counter">
+            <strong>✅ 应对方式：</strong>不要贴脸站正前方，远程拉到 700+ 码外输出（<strong>弩炮 / 望远镜</strong>）；被恐惧极易走进滚轮/毒云，关键时刻用 <strong>BKB / 驱散</strong> 规避恐惧。
+          </div>
+        </article>
+
+        <article class="boss-skill-card">
+          <div class="boss-skill-head">
+            <span class="boss-skill-name">6. 飞刀阵 · Impalement Arts</span>
+            <div style="display:flex;gap:5px;">
+              <span class="dmg-badge dmg-mag">魔法伤害</span>
+              <span class="dmg-badge dmg-mag">不穿 BKB</span>
+            </div>
+          </div>
+          <div class="boss-nums">
+            4 波 × 8 把 2000 码飞刀（提前 <strong>1.0s 预警</strong>）· 单刀 <strong>1800 → 2800</strong> · 附带 <strong>4秒×(3.5%~6%最大血)流血</strong> + 瞬间 100% 减速
+          </div>
+          <div class="boss-counter">
+            <strong>✅ 应对方式：</strong>站远更容易找 8 方向缝隙！看到 1 秒预警线直接横向错步，吃 BKB 或法师克星减伤后几乎无威胁。
+          </div>
+        </article>
+
+        <article class="boss-skill-card">
+          <div class="boss-skill-head">
+            <span class="boss-skill-name">7. 弹跳炸弹球 · Bounce Attack</span>
+            <div style="display:flex;gap:5px;">
+              <span class="dmg-badge dmg-mag">魔法伤害</span>
+              <span class="dmg-badge dmg-mag">不穿 BKB</span>
+            </div>
+          </div>
+          <div class="boss-nums">
+            弹跳 3 次（落地 <strong>1500 → 2500</strong> 伤 + 0.5s 眩晕）后直线滚动（<strong>1500 → 2500</strong> 伤 + 1.0s 眩晕）· 半径 175→200 · 每次施放落速 +8%
+          </div>
+          <div class="boss-counter">
+            <strong>✅ 应对方式：</strong>盯住地面红圈落点与最后一跳后的滚球方向，切忌被 1 秒晕链控接滚轮。
+          </div>
+        </article>
+
+        <article class="boss-skill-card is-trueform">
+          <div class="boss-skill-head">
+            <span class="boss-skill-name">8. 魔术礼盒 & 真身变身 · The Box & Transformation</span>
+            <div style="display:flex;gap:5px;">
+              <span class="dmg-badge dmg-mag">偷装 / 召唤</span>
+              <span class="dmg-badge dmg-debuff">变身清场</span>
+            </div>
+          </div>
+          <div class="boss-nums">
+            最多 8 礼盒（4 追人击退 600 码 + 4 出小丑 4750 HP / 800 攻）· 偷 1 件装备 · 复活礼盒血量 <strong>30,000 + 2,000/难度</strong> · 变身召唤 <code>Howling Mass</code>（650 移速 / 200 半径 / 1200 码碾压冲锋）
+          </div>
+          <div class="boss-counter">
+            <strong>✅ 应对方式：</strong>装备被偷或队友进复活盒后<strong>全队立刻转火礼盒</strong>；真身变身有 500 码清场击退与 7 秒过场回血，趁变身前留好 BKB/大招，变身冲锋时横向拉扯躲开 200 半径碾压路径。
+          </div>
+        </article>
+      </div>
+
+      <!-- Counter-Item Matrix -->
+      <div class="boss-items-grid">
+        <div class="meta-card">
+          <h3>🛡️ T0 防暴毙神装（废掉 Boss 输出）</h3>
+          <ul>
+            <li><strong>原版法师克星 + 基础属性宝石</strong>：全游唯一连真身双倍纯粹滚轮都能砍伤的底层黑科技（切勿合亲王短刀！插满基础属性宝石拉满 -80%~-100% 减伤与持续时间）。</li>
+            <li><strong>奥术师护甲 (7020新古董) + 主动宝石</strong>：全队 425 纯粹护盾硬抗穿 BKB 的双倍滚轮 + 25% 反伤 + 魔抗光环。</li>
+            <li><strong>黑皇杖 (BKB)</strong>：免疫除滚轮/独轮车外全部 6 个招式（含虚弱药剂、恐惧鞭击、聚光灯掉血）。</li>
+          </ul>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;">
+            <a class="boss-item-chip" href="?category=item&entry=scaling_item_mage_slayer#catalog">法师克星机制 ↗</a>
+            <a class="boss-item-chip" href="?category=antique&entry=item_dc_arcanists_armor#catalog">奥术师护甲 ↗</a>
+            <a class="boss-item-chip" href="?category=item&entry=scaling_item_black_king_bar#catalog">BKB 机制 ↗</a>
+          </div>
+        </div>
+
+        <div class="meta-card">
+          <h3>⚔️ T0 破 65 护甲 & 持续输出</h3>
+          <ul>
+            <li><strong>黯灭 / 守望者凝视 / 强袭</strong>：木偶王高达 65 点护甲（~80% 减伤），物理队没破甲等于刮痧；黯灭减甲吃基础属性宝石放大！</li>
+            <li><strong>弩炮 (+400 射程) + 望远镜</strong>：超远白嫖既好躲双倍滚轮/飞刀，又能不断档续法师克星 Debuff。</li>
+            <li><strong>复仇者之斧 (7020新古董) / 撒旦 / 大炮 / 极品</strong>：高吸血对抗流血与聚光灯，高爆发秒拆 3 万血偷装/复活礼盒。</li>
+          </ul>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;">
+            <a class="boss-item-chip" href="?category=antique&entry=item_dc_vindicators_axe#catalog">复仇者之斧 ↗</a>
+            <a class="boss-item-chip" href="?category=antique&entry=item_watchers_gaze#catalog">守望者凝视 ↗</a>
+            <a class="boss-item-chip" href="?category=antique&entry=item_dc_ballista#catalog">弩炮 ↗</a>
+            <a class="boss-item-chip" href="?category=antique&entry=item_dc_apex#catalog">极品 ↗</a>
+          </div>
+        </div>
+
+        <div class="meta-card">
+          <h3>💨 T0 机动保命 & 4 人队分工</h3>
+          <ul>
+            <li><strong>躲双倍滚轮/跟聚光灯必带 1 件</strong>：<strong>风之杖</strong>（吹自己移动无敌）、<strong>沧海法杖</strong>（3 秒无敌治疗泡泡救人）、<strong>原力靴</strong>（+115 移速 + 驱散流血减速）或<strong>迅疾闪光</strong>。</li>
+            <li><strong>法核提醒</strong>：7020 高难 Boss 魔抗缩放很厚，法系必配<strong>林野长弓 (-20% 魔抗) / 永恒遗物 / 法术棱镜</strong>。</li>
+            <li><strong>4 人黄金分工</strong>：1 远程物理核挂满级<strong>原版法师克星 + 黯灭</strong>，1 工具人/前排扛<strong>奥术师护甲 + 强袭 + 沧海法杖</strong>，难度 5 真身通关率直接质变。</li>
+          </ul>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;">
+            <a class="boss-item-chip" href="?category=antique&entry=item_wand_of_the_brine#catalog">沧海法杖 ↗</a>
+            <a class="boss-item-chip" href="?category=antique&entry=item_dc_force_boots#catalog">原力靴 ↗</a>
+            <a class="boss-item-chip" href="?category=antique&entry=item_dc_grove_bow#catalog">林野长弓 ↗</a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
