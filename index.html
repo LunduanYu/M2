@@ -284,7 +284,7 @@
             </div>
             <div><strong>核心技能组：</strong>法杖激光射线（<code>staff_beams</code>）、瞬移闪现（<code>blink</code>）、法术长矛（<code>spear</code>）、召唤传送门出 <code>Shard Golem</code>（1900血 / 25甲 / 1225攻）、<strong>偷取技能（<code>spell_swap</code>，打碎 10 血法术碎片取回技能）</strong>、以及<strong>结晶复活机制</strong>（队友阵亡被封进结晶，打碎结晶立即复活！）。</div>
             <div class="boss-counter">
-              <strong>✅ 应对要点：</strong>① 因为阿哈利姆有 1750 高额平A，除<strong>法师克星/BKB</strong>外必须配<strong>高护甲/闪避（强袭、朱红长袍、蝴蝶）</strong>；② 技能被偷或队友变结晶时全队秒点碎片；③ 同样 65 点护甲，物理队必带<strong>黯灭/守望者凝视</strong>。
+              <strong>✅ 应对要点：</strong>阿哈利姆全部技能均<strong>不穿 BKB</strong>，但拥有 1750 高额平 A 与按普攻次数算血的 12~24 次法术碎片！详见下方 <a href="#aghanim-guide">🔮 阿哈利姆全 8 技能完整攻略 →</a>
             </div>
           </div>
         </div>
@@ -525,6 +525,193 @@
             <a class="boss-item-chip" href="?category=antique&entry=item_wand_of_the_brine#catalog">沧海法杖 ↗</a>
             <a class="boss-item-chip" href="?category=antique&entry=item_dc_force_boots#catalog">原力靴 ↗</a>
             <a class="boss-item-chip" href="?category=antique&entry=item_dc_grove_bow#catalog">林野长弓 ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hidden Boss Guide: Aghanim, The Apex Mage -->
+  <section class="sec" id="aghanim-guide">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="kicker">SECRET STAGE 15 BOSS · CLIENT 7020 REAL DATA</div>
+          <h2>🔮 隐藏 Boss：巅峰法师·阿哈利姆（Aghanim）全技能与应对</h2>
+        </div>
+        <span class="badge b-act2">触发：难度 5+ 第1关 25% 遇拉比克 → 12 关后进传送门</span>
+      </div>
+
+      <!-- Aghanim Core Stats -->
+      <div class="boss-hero-card" style="background:linear-gradient(135deg, rgba(30, 38, 78, 0.78), rgba(26, 20, 37, 0.96));">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+          <div>
+            <strong style="font-size:17px;color:var(--ink);">巅峰法师 · 阿哈利姆（Aghanim, The Apex Mage）</strong>
+            <div style="font-size:12.5px;color:var(--muted);margin-top:2px;">
+              关卡：<code>combat_15_aghanim</code>（地图 <code>arena_aghanim</code>）· 击败解锁专属隐藏成就与额外齿轮 · 召唤小怪 <code>Shard Golem</code>（1900血 / 25甲 / 1225攻）
+            </div>
+          </div>
+          <span class="badge b-new">重大机制：全 7 个伤害技能均「不穿 BKB」！</span>
+        </div>
+
+        <div class="boss-stats-grid">
+          <div class="boss-stat-box">
+            <div class="bv">150,000+</div>
+            <div class="bk">基础血量（随难度与无尽等级缩放）</div>
+          </div>
+          <div class="boss-stat-box">
+            <div class="bv" style="color:var(--red);">65 护甲</div>
+            <div class="bk">约 80% 物理减伤！与木偶王同级高甲</div>
+          </div>
+          <div class="boss-stat-box">
+            <div class="bv" style="color:var(--blue);">35% + 缩放</div>
+            <div class="bk">基础魔抗 + 高难 Boss 额外魔抗</div>
+          </div>
+          <div class="boss-stat-box">
+            <div class="bv" style="color:var(--hot);">1500–1750</div>
+            <div class="bk">超高物理平A！不能只防技能不防普攻</div>
+          </div>
+          <div class="boss-stat-box">
+            <div class="bv" style="color:var(--violet);">20% → 75%</div>
+            <div class="bk">状态抗性（6档：20/28/36/44/52/75%）</div>
+          </div>
+          <div class="boss-stat-box">
+            <div class="bv" style="color:var(--green);">450 移速</div>
+            <div class="bk">高移速 + 3秒 CD 2500速高频闪现</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Aghanim All 7 Active Skills -->
+      <div class="boss-skills-grid">
+        <article class="boss-skill-card is-lethal">
+          <div class="boss-skill-head">
+            <span class="boss-skill-name">1. 碎片弹幕 · Shard Attack（三种弹幕地狱）</span>
+            <div style="display:flex;gap:5px;">
+              <span class="dmg-badge dmg-pure">纯粹伤害</span>
+              <span class="dmg-badge dmg-mag">不穿 BKB!</span>
+            </div>
+          </div>
+          <div class="boss-nums">
+            单发伤害：<strong>2450 / 2610 / 2770 / 2930 / 3090 / 3250</strong>（引导 10s）· ① 螺旋弹幕：6波 × 12~16发（速 625→850）· ② 环形弹幕：24发留8缺口（速 150）· ③ 旋转水晶柱：15颗间距150留2缺口旋转 · 每次施放强度 +17%
+          </div>
+          <div class="boss-counter">
+            <strong>✅ 应对方式：</strong>虽然是极痛的<strong>纯粹伤害</strong>，但底层 <code>SPELL_IMMUNITY_ENEMIES_NO</code>——<strong>开 BKB 直接完全免疫！</strong> 没 BKB 时盯紧旋转水晶柱的 2 个缺口顺时针绕圈，或用<strong>风之杖 / 沧海法杖 / 跳刀</strong>穿缝隙；同时<strong>原版法师克星</strong>也能削减其纯粹技能伤。
+          </div>
+        </article>
+
+        <article class="boss-skill-card is-lethal">
+          <div class="boss-skill-head">
+            <span class="boss-skill-name">2. 法杖砸地 & 召唤传送门 · Summon Portals</span>
+            <div style="display:flex;gap:5px;">
+              <span class="dmg-badge dmg-mag">魔法伤害</span>
+              <span class="dmg-badge dmg-mag">不穿 BKB</span>
+            </div>
+          </div>
+          <div class="boss-nums">
+            砸地伤害：<strong>3700 / 3940 / 4180 / 4420 / 4660 / 4900</strong>（半径 400 / 延迟 0.3s）· 眩晕 <strong>3.0s → 7.0s</strong>！· 同时开 <strong>4 → 8</strong> 个传送门召 <code>Shard Golem</code>（1900血 / 25甲 / 1225攻）
+          </div>
+          <div class="boss-counter">
+            <strong>✅ 应对方式：</strong>全游戏最高单次眩晕（最高 7 秒！）+ 4900 爆发，<strong>绝不能吃 400 码近身砸地</strong>！阿哈利姆闪现贴脸瞬间立刻推推/跳刀/走开 450+ 码或秒开 BKB；传送门刷出的石傀儡有 1225 攻击力，AOE 快速清掉防止被围殴。
+          </div>
+        </article>
+
+        <article class="boss-skill-card is-trueform">
+          <div class="boss-skill-head">
+            <span class="boss-skill-name">3. 水晶爆破 · Crystal Attack（重伤 + 破甲！）</span>
+            <div style="display:flex;gap:5px;">
+              <span class="dmg-badge dmg-phy">物理伤害</span>
+              <span class="dmg-badge dmg-mag">不穿 BKB</span>
+            </div>
+          </div>
+          <div class="boss-nums">
+            爆炸伤害：<strong>1950 → 2550</strong>（半径 250 / 攻击间隔 1.65s→1.45s）· 附加 <strong>12 秒</strong>减益：<strong>治疗削弱 55% → 75%</strong> + <strong>百分比减甲 26% → 58%</strong> · 400 码范围脉冲每次扣 <strong>16.5% → 22.5% 最大生命</strong>！
+          </div>
+          <div class="boss-counter">
+            <strong>✅ 应对方式：</strong>吃一次会被破掉一半以上护甲+75% 减疗持续 12 秒，接着吃阿哈利姆 1750 平A会瞬间融化！走位躲 250 码爆点，中招后立刻用<strong>驱散（原力靴 / 莲花 / 撒旦 / 大鞋 / BKB）</strong>清掉 12 秒减益！
+          </div>
+        </article>
+
+        <article class="boss-skill-card is-trueform">
+          <div class="boss-skill-head">
+            <span class="boss-skill-name">4. 法杖射线 · Staff Beams</span>
+            <div style="display:flex;gap:5px;">
+              <span class="dmg-badge dmg-mag">魔法伤害</span>
+              <span class="dmg-badge dmg-mag">不穿 BKB</span>
+            </div>
+          </div>
+          <div class="boss-nums">
+            引导 6s（前摇 2.0s）· 射线移速 <strong>340 → 420</strong>（半径 200）· 地面留火 <strong>6s → 10s</strong> · 每秒扣 <strong>33% → 45% 最大生命值</strong>！
+          </div>
+          <div class="boss-counter">
+            <strong>✅ 应对方式：</strong>移速必须 <strong>&gt; 420</strong>（鞋/原力靴/夜叉/复仇者之斧）才能轻松拉着射线沿场地边缘绕圈，千万别往队友身上或场中央拉火线！
+          </div>
+        </article>
+
+        <article class="boss-skill-card">
+          <div class="boss-skill-head">
+            <span class="boss-skill-name">5. 法术窃取 & 结晶复活 · Spell Swap</span>
+            <div style="display:flex;gap:5px;">
+              <span class="dmg-badge dmg-debuff">按普攻次数打碎!</span>
+              <span class="dmg-badge dmg-mag">不穿 BKB</span>
+            </div>
+          </div>
+          <div class="boss-nums">
+            引导 <strong>7.5s → 4.5s</strong> · 施加 50% 减速 · 偷取玩家技能封入法术碎片（需 <strong>12 / 14 / 17 / 19 / 22 / 24 次普攻</strong>击碎取回）· 阵亡队友封入 450 半径环绕结晶（打碎即复活！）
+          </div>
+          <div class="boss-counter">
+            <strong>✅ 应对方式：</strong>碎片和复活结晶<strong>按攻击次数算血（不吃单发高伤！）</strong>，高攻速/多重攻击英雄（飞机高射火炮、风行大招、火枪、巨魔、破晓太阳能电池）能秒拆碎片救队友拿回技能！
+          </div>
+        </article>
+
+        <article class="boss-skill-card">
+          <div class="boss-skill-head">
+            <span class="boss-skill-name">6. 阿哈利姆长矛 · Spear & 7. 闪现 · Blink</span>
+            <div style="display:flex;gap:5px;">
+              <span class="dmg-badge dmg-mag">魔法伤害</span>
+              <span class="dmg-badge dmg-mag">不穿 BKB</span>
+            </div>
+          </div>
+          <div class="boss-nums">
+            长矛伤害：<strong>2400 → 3200</strong> · 弹道速 <strong>1100 → 1500</strong>（宽 90 / 全图 10000 射程）· 眩晕 <strong>1.5s → 2.5s</strong>（可强驱散）· 闪现：CD 3s / 2500 速
+          </div>
+          <div class="boss-counter">
+            <strong>✅ 应对方式：</strong>阿哈利姆 3 秒一次闪现后常接长矛或 400 码砸地，闪现落地瞬间保持横向移动不要站直线，保持 450+ 码安全距离。
+          </div>
+        </article>
+      </div>
+
+      <!-- Aghanim Counter-Item Matrix -->
+      <div class="boss-items-grid">
+        <div class="meta-card">
+          <h3>🛡️ BKB & 驱散 = 打阿哈利姆第一神装</h3>
+          <ul>
+            <li><strong>黑皇杖 (BKB)</strong>：阿哈利姆<strong>全部 7 个技能（含 3250 纯粹弹幕！）都不穿 BKB</strong>，高难打阿哈利姆人手必带！</li>
+            <li><strong>驱散装（原力靴 / 撒旦 / 风之杖 / 大鞋）</strong>：秒解「水晶爆破」12 秒 75% 减疗 + 58% 减甲，以及长矛眩晕。</li>
+            <li><strong>原版法师克星 + 基础属性宝石</strong>：依然能大幅削减他全部 7 个技能的伤害（注意他有 75% 高状态抗性，需靠基础属性宝石拉长持续时间）。</li>
+          </ul>
+        </div>
+
+        <div class="meta-card">
+          <h3>🧱 防 1,750 高额平A（与木偶王最大区别！）</h3>
+          <ul>
+            <li>木偶王 0 平A，但<strong>阿哈利姆平A高达 1,500–1,750</strong>，且小傀儡也有 1,225 攻！</li>
+            <li><strong>强袭胸甲 / 蝴蝶 / 朱红长袍 (7020新古董) / 奥术师护甲</strong>：高护甲 + 闪避 + 格挡极其关键，切忌只堆魔抗裸护甲被两下平A拍死。</li>
+            <li><strong>移速 &gt; 420</strong>：保证稳稳拉开 420 速的法杖射线。</li>
+          </ul>
+        </div>
+
+        <div class="meta-card">
+          <h3>⚔️ 破 65 护甲 + 高攻速秒拆结晶</h3>
+          <ul>
+            <li><strong>黯灭 / 守望者凝视 / 强袭</strong>：与木偶王一样高达 65 点护甲，物理队必带破甲。</li>
+            <li><strong>高攻速核心（复仇者之斧 / 银月 / 蝴蝶 / 弩炮）</strong>：12~24 次普攻的法术碎片与复活结晶极度吃攻速，高攻速物理核能把团队拉人速度提升数倍！</li>
+          </ul>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;">
+            <a class="boss-item-chip" href="?category=item&entry=scaling_item_black_king_bar#catalog">BKB 机制 ↗</a>
+            <a class="boss-item-chip" href="?category=antique&entry=item_dc_vermillion_robe#catalog">朱红长袍 ↗</a>
+            <a class="boss-item-chip" href="?category=antique&entry=item_dc_vindicators_axe#catalog">复仇者之斧 ↗</a>
+            <a class="boss-item-chip" href="?category=antique&entry=item_dc_force_boots#catalog">原力靴 ↗</a>
           </div>
         </div>
       </div>
