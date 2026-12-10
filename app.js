@@ -885,6 +885,9 @@
         if (ev.target === $("wechat-backdrop")) $("wechat-backdrop").classList.remove("open");
       });
     }
+    if ($("close-float-qr") && $("float-qr-dock")) {
+      $("close-float-qr").addEventListener("click", () => $("float-qr-dock").classList.add("hidden"));
+    }
 
     readURL();
     savePins();

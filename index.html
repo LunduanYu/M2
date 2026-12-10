@@ -24,6 +24,7 @@
         <a href="#patch7020">🆕 7021/7022 热修</a>
       </nav>
       <div class="top-actions">
+        <button class="icon-pill-btn top-join-pill" data-open-wechat title="扫码加入 M2 微信开黑群 / 进入 KOOK 语音房">💬 扫码进群</button>
         <button class="icon-pill-btn" id="toggle-en" aria-pressed="false" title="显示或隐藏英文原名与英文说明对照">中 / EN</button>
         <button class="icon-pill-btn tray-btn" id="open-tray" title="打开本局收藏的古董/纪念品/宝石">
           ★ 构筑收藏 <span class="tray-count" id="tray-count">0</span>
@@ -49,18 +50,28 @@
           <button class="btn-ghost" id="cta-relics">🧙 按 31 英雄查全池</button>
           <a class="btn-ghost" href="#patch7020">🆕 7021/7022 热修 &amp; 魔改</a>
         </div>
-        <div class="steam-friend-bar">
-          <span class="steam-friend-text">🎮 欢迎加 Steam 好友交流构筑 / 一起开黑：</span>
-          <button class="steam-copy-btn" data-copy-steam="359749304" title="点击复制 Steam 好友代码">
-            <span class="steam-id-code">359749304</span>
-            <span class="steam-copy-hint">点击复制</span>
-          </button>
-          <button class="wechat-qr-btn" data-open-wechat title="扫码加入迷幻奇境微信开黑群">
-            <span>💬 扫码进微信开黑群</span>
-          </button>
-          <a class="kook-join-btn" href="https://kook.vip/0sAFQF" target="_blank" rel="noopener" title="永久有效 · 点击直接加入 M2 KOOK 4人语音开黑车队">
-            <span>🎧 加入 M2 KOOK 语音开黑</span>
-          </a>
+        <div class="hero-community-card">
+          <div class="hero-qr-box" data-open-wechat title="微信直接扫码进群（点击放大二维码）">
+            <img src="art/wechat_group_qr.jpg" alt="迷幻奇境微信开黑群二维码" />
+            <span class="hero-qr-cap">微信扫码进群</span>
+          </div>
+          <div class="hero-comm-info">
+            <div class="hero-comm-title">🔥 找队友稳过难 5 木偶王 &amp; 疯魔 6 阿哈利姆！（M2 开黑群）</div>
+            <div class="hero-comm-sub">手机直接扫左侧二维码进微信开黑群（点图放大），或一键进 M2 KOOK 13 个 4 人语音开黑房：</div>
+            <div class="hero-comm-btns">
+              <button class="wechat-qr-btn" data-open-wechat title="点击放大微信开黑群二维码">
+                <span>💬 放大微信群码</span>
+              </button>
+              <a class="kook-join-btn" href="https://kook.vip/0sAFQF" target="_blank" rel="noopener" title="永久有效 · 点击直接加入 M2 KOOK 4人语音开黑车队">
+                <span>🎧 加入 M2 KOOK 语音房 (永不过期)</span>
+              </a>
+              <button class="steam-copy-btn" data-copy-steam="359749304" title="点击复制 Steam 好友代码">
+                <span>🎮 Steam</span>
+                <span class="steam-id-code">359749304</span>
+                <span class="steam-copy-hint">复制</span>
+              </button>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -1170,6 +1181,17 @@
         </a>
       </div>
     </div>
+  </div>
+
+  <!-- Floating Bottom-Right QR Dock -->
+  <div class="float-qr-dock" id="float-qr-dock" aria-label="扫码加入 M2 微信开黑群">
+    <button class="float-qr-close" id="close-float-qr" title="关闭悬浮窗" aria-label="关闭">×</button>
+    <div class="float-qr-title" data-open-wechat>💬 扫码进微信群</div>
+    <div class="float-qr-imgwrap" data-open-wechat title="微信扫一扫直接进群（点击放大）">
+      <img src="art/wechat_group_qr.jpg" alt="迷幻奇境微信开黑群二维码" />
+    </div>
+    <div class="float-qr-hint">找队友过难5/阿哈利姆</div>
+    <a class="float-qr-kook" href="https://kook.vip/0sAFQF" target="_blank" rel="noopener">🎧 M2 KOOK语音</a>
   </div>
 
   <script src="app.js"></script>
