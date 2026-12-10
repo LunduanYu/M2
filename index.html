@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M2 · 迷幻奇境 7020 全量强化与古董图鉴</title>
+  <meta name="description" content="Dota 2 暗黑狂欢·迷幻奇境 ClientVersion 7020 全量图鉴：1,187 条强化、古董配方、31 英雄纪念品、奇遇与精英词缀，含 7020 逐项变动对比。" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Sticky Top Navigation -->
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark">✷</span>
+        <span>M2 · 迷幻奇境 强化图鉴</span>
+        <span class="brand-ver">7020 · 2026-12-10</span>
+      </a>
+      <nav class="nav">
+        <a href="#catalog">查图鉴</a>
+        <a href="#catalog" id="nav-relics">英雄纪念品</a>
+        <a href="#catalog" id="nav-antiques">古董配方</a>
+        <a href="#catalog" id="nav-events">奇遇改动</a>
+        <a href="#patch7020">刷新计算器</a>
+        <a href="#builds">构筑思路</a>
+      </nav>
+      <div class="top-actions">
+        <button class="icon-pill-btn" id="toggle-en" aria-pressed="false" title="显示或隐藏英文原名与英文说明对照">中 / EN</button>
+        <button class="icon-pill-btn tray-btn" id="open-tray" title="打开本局收藏的古董/纪念品/宝石">
+          ★ 构筑收藏 <span class="tray-count" id="tray-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Banner -->
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="kicker">DOTA 2 · 暗黑狂欢第二幕下半段 · CLIENT 7020 本地实况解包</div>
+        <h1>迷幻奇境<br /><em>7020 全量图鉴</em></h1>
+        <p class="hero-sub">
+          直读最新客户端 <code>7020</code> VPK 原版图标与官方简中文本，全量收录 <strong>1,182</strong> 条强化、古董、纪念品、奇遇、高难精英词缀与永久升级；全部 <strong>956</strong> 张游戏原版图标站内秒开，内置 <strong>7020 逐项旧→新对比</strong>、多级配方跳转与同屏对比。
+        </p>
+        <div class="hero-actions">
+          <button class="btn-primary" id="cta-patch">✨ 只看 7020 新增与改动 (<span id="cta-patch-cnt">305</span>)</button>
+          <button class="btn-ghost" id="cta-antiques">🏺 古董合成树</button>
+          <button class="btn-ghost" id="cta-relics">🧙 按 31 英雄查全池</button>
+        </div>
+      </div>
+
+      <div class="spotlight">
+        <div class="spotlight-head">
+          <span class="spotlight-title">🔥 2026-12-10（7020）版本核心亮点</span>
+          <span class="badge b-new">956 张游戏原版高清图标</span>
+        </div>
+        <ul class="spotlight-list" id="spotlight-list"></ul>
+        <div class="spotlight-foot">
+          <button class="quick-chip" data-quick="antique_new">✨ 4件新古董</button>
+          <button class="quick-chip" data-quick="event_changed">🎭 拉比克 & 奇遇加强</button>
+          <button class="quick-chip" data-quick="bex">🐙 新英雄·贝格至友</button>
+          <button class="quick-chip" data-quick="dawnbreaker">☀️ 新英雄·破晓辰星</button>
+          <button class="quick-chip" data-quick="elite_new">⚡ 10种高难精英词缀</button>
+          <button class="quick-chip" data-quick="gyro">✈️ 直升机全池</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Scope Strip -->
+  <div class="wrap">
+    <div class="scope">
+      <div class="scope-cell">
+        <div class="scope-num" id="st-affixes">—</div>
+        <div class="scope-label">镶嵌强化定义（技能+纪念品+物品）</div>
+      </div>
+      <div class="scope-cell">
+        <div class="scope-num" id="st-relics">—</div>
+        <div class="scope-label">纪念品本体（31 英雄全池）</div>
+      </div>
+      <div class="scope-cell">
+        <div class="scope-num hot" id="st-antiques">—</div>
+        <div class="scope-label">古董定义（含 4 件 7020 新古董）</div>
+      </div>
+      <div class="scope-cell">
+        <div class="scope-num" id="st-events">—</div>
+        <div class="scope-label">奇遇强化 & 高难精英词缀</div>
+      </div>
+      <div class="scope-cell">
+        <div class="scope-num green" id="st-diff">—</div>
+        <div class="scope-label">7020 新增 / 数值改动条目</div>
+      </div>
+      <div class="scope-cell">
+        <div class="scope-num" style="font-size:16px;padding-top:4px;">客户端快照 7020</div>
+        <div class="scope-label">2026-12-10 · 对比基准 <code>7016</code></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Catalog -->
+  <section class="sec" id="catalog">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="kicker">FIELD GUIDE</div>
+          <h2>查强化、古董、纪念品与奇遇</h2>
+        </div>
+        <div style="display:flex;gap:14px;align-items:center;font-size:13px;">
+          <a href="catalog.json" download="midway_7020_catalog.json">⬇ 下载完整 JSON</a>
+        </div>
+      </div>
+
+      <!-- Filter Console -->
+      <div class="filters">
+        <div class="filter-row">
+          <input id="q" class="search-input" type="search"
+            placeholder="全文搜索：中文名 / 英文名 / 合成小件（疯狂面具、辉耀、臂甲、拉比克、燃油、bex）..." />
+          <select id="hero-select" class="sel" aria-label="按英雄筛选">
+            <option value="">全部英雄 (31)</option>
+          </select>
+          <select id="tier-select" class="sel" aria-label="按品质档位筛选">
+            <option value="">全部品质档</option>
+            <option value="0">普通 (T1)</option>
+            <option value="1">罕见 (T2)</option>
+            <option value="2">稀有 (T3)</option>
+            <option value="3">传说 (T4)</option>
+          </select>
+          <select id="sort-select" class="sel" aria-label="排序方式">
+            <option value="patch_first">排序：7020 变动优先</option>
+            <option value="default">排序：默认顺序</option>
+            <option value="cost_desc">排序：价格从高到低</option>
+            <option value="cost_asc">排序：价格从低到高</option>
+          </select>
+          <button id="patch-only" class="patch-toggle" aria-pressed="false">✨ 仅看 7020 变动</button>
+          <button id="clear-btn" class="clear-btn">清除筛选</button>
+        </div>
+        <div class="pills" id="categories"></div>
+      </div>
+
+      <!-- Dynamic Hero Command Banner (appears whenever a hero is selected) -->
+      <div id="hero-command-wrap"></div>
+
+      <!-- Meta, Expand All & Pagination -->
+      <div class="meta-bar">
+        <div id="result-meta">正在加载 7020 全量数据...</div>
+        <div class="meta-right">
+          <button class="clear-btn" id="expand-all-btn" style="padding:5px 10px;font-size:12px;">全部展开</button>
+          <button class="clear-btn" id="collapse-all-btn" style="padding:5px 10px;font-size:12px;">全部收起</button>
+          <div class="pager" id="pager-top"></div>
+        </div>
+      </div>
+
+      <!-- 31-Hero Visual Grid -->
+      <div id="hero-index-wrap"></div>
+
+      <!-- Results Grid -->
+      <div class="results" id="results"></div>
+
+      <!-- Bottom Pagination -->
+      <div class="meta-bar" style="margin-top:18px;">
+        <div id="result-meta-bottom"></div>
+        <div class="pager" id="pager-bottom"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7020 Economy, Reroll Calculator & Boss Meta -->
+  <section class="sec" id="patch7020">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="kicker">PATCH 7020 META & CALCULATOR</div>
+          <h2>商店刷新费计算器、限时特惠升阶与 Boss 机制</h2>
+        </div>
+      </div>
+
+      <div class="meta-grid">
+        <div class="meta-card">
+          <h3>💰 商店刷新费与宝石掉率</h3>
+          <ul>
+            <li><strong>第 1 幕基础刷新费</strong>：<code>50g</code>（旧版 75g，前期更省！）</li>
+            <li><strong>第 2 幕基础刷新费</strong>：<code>125g</code>（每过幕间 Boss +75g）</li>
+            <li><strong>第 3 幕基础刷新费</strong>：<code>200g</code>（连刷另按 +15n + 5n² 二次递增）</li>
+            <li><strong>基础品质概率</strong>：罕见 <code>30%</code> / 稀有 <code>8%</code> / 传说 <code>1%</code>（每关 +0.2%）</li>
+            <li><strong>邪异净化工具</strong>：1,000g，限时特惠与卷轴商人均可获得。</li>
+          </ul>
+        </div>
+        <div class="meta-card">
+          <h3>⚡ 7020 新增：限时特惠自动升阶</h3>
+          <ul>
+            <li><strong>跳刀升阶</strong>：朗戈 → 力量跳；电炎绝手 / 剧毒 → 秘法跳</li>
+            <li><strong>推推棒升阶</strong>：斧王 / 破晓 / 凯 / 船长 / 军团 / 玛西 / 玛尔斯 / 白牛 / 巨魔 / 拍拍 / 紫猫 → <strong>原力靴 (Force Boots)</strong></li>
+            <li><strong>以太透镜升阶</strong>：斧王 / 破晓 / <strong>直升机</strong> / 凯 / 船长 / 军团 / 玛西 / 玛尔斯 / 白牛 / 巨魔 / 拍拍 / 紫猫 / 风行 → <strong>望远镜 (Telescope)</strong></li>
+          </ul>
+        </div>
+        <div class="meta-card">
+          <h3>👑 木偶王真形态、阿哈利姆与肉山</h3>
+          <ul>
+            <li><strong>隐藏第 15 关</strong>：难度 5+ 第 1 关 25% 遇拉比克，12 关后开传送门挑战<strong>巅峰法师·阿哈利姆</strong>（打碎结晶复活队友）。</li>
+            <li><strong>木偶王改动</strong>：独轮车改物理伤；聚光灯对召唤物 2 倍伤；滚轮直接碾碎非英雄单位；真形态新增 <code>Howling Mass</code> 1200 码冲锋。</li>
+            <li><strong>肉山防遛狗</strong>：追击过久获得<strong>飞行移动 + 无上限移速</strong>。</li>
+            <li><strong>幕间 Boss</strong>：难度 4+ 血量降至 50% 获得专属精英词缀，且魔抗随难度提高。</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Interactive Reroll & Odds Calculator -->
+      <div class="calc-card">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
+          <strong style="font-size:14.5px;color:var(--hot);">🧮 7020 商店刷新费 & 传说宝石概率实时计算器</strong>
+          <span style="font-size:12px;color:var(--dim);">公式：基础费(50/125/200) + 15×次数 + 5×次数²（来源：dark_carnival_game_mode.vdata）</span>
+        </div>
+        <div class="calc-controls">
+          <label>
+            当前幕数
+            <select id="calc-act" class="sel" style="padding:6px 10px;">
+              <option value="0">第 1 幕 (基础 50g)</option>
+              <option value="1" selected>第 2 幕 (基础 125g)</option>
+              <option value="2">第 3 幕 (基础 200g)</option>
+            </select>
+          </label>
+          <label>
+            本轮连刷次数：<strong id="calc-rolls-val" style="color:var(--ink);">4 次</strong>
+            <input id="calc-rolls" type="range" min="1" max="10" value="4" />
+          </label>
+          <label>
+            永久升级减免：<strong id="calc-disc-val" style="color:var(--ink);">0g</strong>
+            <input id="calc-disc" type="range" min="0" max="30" step="5" value="0" />
+          </label>
+          <label>
+            当前关卡：<strong id="calc-stage-val" style="color:var(--ink);">第 8 关</strong>
+            <input id="calc-stage" type="range" min="1" max="15" value="8" />
+          </label>
+        </div>
+        <div class="calc-results">
+          <div class="calc-stat"><div class="v" id="calc-next">—</div><div class="k">第 N 次单次刷新费</div></div>
+          <div class="calc-stat"><div class="v" id="calc-total">—</div><div class="k">本轮连刷累计花费</div></div>
+          <div class="calc-stat"><div class="v" id="calc-leg" style="color:var(--tier3);">—</div><div class="k">传说宝石基础概率</div></div>
+          <div class="calc-stat"><div class="v" id="calc-rare" style="color:var(--tier2);">—</div><div class="k">稀有 / 罕见基础概率</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Build Notes -->
+  <section class="sec" id="builds">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="kicker">BUILD NOTES · 7020</div>
+          <h2>一局怎么选</h2>
+        </div>
+      </div>
+      <div class="builds-grid">
+        <div class="build-card">
+          <div>
+            <h3>1. 疯狂面具 → 复仇者之斧</h3>
+            <p>7020 新古董 <strong>复仇者之斧 (6,250g)</strong> 只需疯脸 + 恶魔刀锋 + 夜叉 + 250g 卷轴，给 +60 攻、+30 攻速、+22% 吸血和主动 +100 攻速，直升机/物理大核必看。</p>
+          </div>
+          <a href="#catalog" data-quick="antique_new">查看全部 4 件新古董 →</a>
+        </div>
+        <div class="build-card">
+          <div>
+            <h3>2. 第 1 幕多刷，第 3 幕少刷</h3>
+            <p>7020 第 1 幕刷新费降到 50g，而第 2/3 幕涨至 125g/200g；基础技能伤害宝石普遍加强。优先攒钱出齐大件与核心古董，后期慎刷空钱包。</p>
+          </div>
+          <a href="#catalog" data-quick="hero_changed">看 7020 技能宝石变动 →</a>
+        </div>
+        <div class="build-card">
+          <div>
+            <h3>3. 奇遇全面正收益</h3>
+            <p>大水花改为 +30/-20 与 +10/-5（白赚属性），憨包与胖墩负面惩罚大幅削弱，老滑头 2 关归还且修好跑路 Bug；难度 5+ 遇拉比克必买 500g 阿哈利姆之书。</p>
+          </div>
+          <a href="#catalog" data-quick="event_changed">查看奇遇详细改动 →</a>
+        </div>
+        <div class="build-card">
+          <div>
+            <h3>4. 高难防暴毙 & 洗邪异</h3>
+            <p>难度 4+ 新增 10 种致命精英词缀（爆裂尸体、5.5s 200% 伤炸弹、美杜莎石化）。推荐补新古董 <strong>奥术师护甲</strong> 全队盾反伤，用 <strong>邪异净化工具</strong> 洗诅咒。</p>
+          </div>
+          <a href="#catalog" data-quick="elite_new">查看 10 种新精英词缀 →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="sources">
+    <div class="wrap">
+      <p style="margin:0 0 6px;color:var(--muted);">
+        <strong>数据与美术来源</strong>：Dota 2 <code>7020</code> 客户端提取 956 张官方原版 PNG 图标与简中文本（<code>abilities_schinese.txt</code> / <code>items_schinese.txt</code> / <code>dark_carnival_game_mode_schinese.txt</code> / <code>addon_schinese.txt</code>）+ <code>GameTracking-Dota2</code> <code>13bee14fd2</code> 对比 <code>5cecce2188</code> 精确 Diff。
+      </p>
+      <p style="margin:0;">
+        M2 迷幻奇境图鉴 · 客户端版本 <code>7020 (2026-12-10)</code> · 静态离线图库（零第三方依赖），欢迎分享给开黑队友！
+      </p>
+    </div>
+  </footer>
+
+  <!-- Build Tray Drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="drawer" id="drawer" aria-label="本局构筑收藏">
+    <div class="drawer-head">
+      <strong>★ 我的构筑收藏（本地自动保存）</strong>
+      <button class="clear-btn" id="close-tray" style="padding:4px 10px;">关闭</button>
+    </div>
+    <div class="drawer-body" id="drawer-body"></div>
+    <div class="drawer-foot">
+      <button class="btn-primary" id="open-compare" style="flex:1;justify-content:center;padding:8px 12px;">⚖️ 同屏对比</button>
+      <button class="btn-ghost" id="copy-tray" style="padding:8px 12px;font-size:13px;">复制文本</button>
+      <button class="clear-btn" id="clear-tray">清空</button>
+    </div>
+  </aside>
+
+  <!-- Side-by-Side Compare Modal -->
+  <div class="modal-backdrop" id="compare-backdrop">
+    <div class="modal" role="dialog" aria-label="同屏属性对比">
+      <div class="modal-head">
+        <strong>⚖️ 构筑同屏对比（已收藏条目）</strong>
+        <button class="clear-btn" id="close-compare" style="padding:4px 10px;">关闭</button>
+      </div>
+      <div class="modal-body" id="compare-body"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
