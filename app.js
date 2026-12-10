@@ -851,6 +851,7 @@
     updateCalculator();
 
     initShopMatrix();
+    initCompBuilder();
 
     // One-click copy for Steam Friend ID
     document.querySelectorAll("[data-copy-steam]").forEach((btn) => {
@@ -1418,7 +1419,717 @@
       });
     });
 
+    window.__openShopMatrixItem = (id) => {
+      if (!ITEM_MAP[id]) return;
+      smState.selectedItems = [id];
+      smState.kind = "all";
+      smState.q = "";
+      if ($("sm-q")) $("sm-q").value = "";
+      setMode("item");
+      $("shop-matrix").scrollIntoView({ behavior: "smooth" });
+    };
+
     renderItemView();
+  }
+
+  /* ============================================================
+     High-Difficulty Interactive 4-Hero Team Comp Builder (难5+ / 疯魔)
+     ============================================================ */
+  function initCompBuilder() {
+    if (!$("comp-builder") || !DATA.shop_matrix) return;
+
+    const ITEM_MAP = {};
+    DATA.shop_matrix.items.forEach((it) => { ITEM_MAP[it.id] = it; });
+
+    const heroCanBuy = (slug, itemId) => {
+      const it = ITEM_MAP[itemId];
+      if (!it) return false;
+      if (it.lto_global) return true;
+      if ((it.direct_heroes || []).includes(slug)) return true;
+      if (it.via_heroes && it.via_heroes[slug]) return true;
+      if (it.lto_upgrade_heroes && it.lto_upgrade_heroes[slug]) return true;
+      return false;
+    };
+
+    const MAGE_SLAYER_HEROES = new Set(Object.keys(ITEM_MAP.item_mage_slayer?.via_heroes || {}));
+    const ARCANIST_HEROES = new Set(ITEM_MAP.item_dc_arcanists_armor?.direct_heroes || []);
+
+    // Verified per-hero high-difficulty build profiles (100% matched to catalog.json shop & relic pools)
+    const HERO_GUIDES = {
+      mars: {
+        shortTag: "🔥 大招庆功宴叠攻+回血核心",
+        souvenirs: ["大角斗场", "全面谴戒", "军团战旗"],
+        items: ["item_ultimate_scepter", "item_wind_waker", "item_octarine_core", "item_dc_quickening_charm", "item_black_king_bar", "item_dc_arcanists_armor"],
+        gems: "【A 杖必出】优先镶嵌「大角斗场 +1 墙 / +2s 持续」（传说）+「热血竞技场冷却 / 庆功宴击杀加攻回血」+「风之杖 物品额外充能 +1」。",
+        tips: "绝对战术核心！出 A 杖后，大招竞技场内每死 1 个敌人，全队场内友军 100% 满额共享回复 20% 血蓝 + 叠加 +25% 攻击力（10秒，可无限叠）！配合「大角斗场」2~3 层同心盾墙叠加效果，团战主动把小怪/木偶兵圈进大招，让炮台站墙内杀小怪直接叠满核弹攻击力+狂回血，容错与爆发双拉满。"
+      },
+      lina: {
+        shortTag: "💥 远程核弹炮台 · 难8实测33.8万Boss伤",
+        souvenirs: ["隐燃之魂", "最亮核心", "龙翼"],
+        items: ["item_greater_crit", "item_dc_ballista", "item_satanic", "item_hurricane_pike", "item_wind_waker", "item_treads_of_ermacor"],
+        gems: "【全队喂宝石】全队把刷到的「装备基础属性 +%」（稀世/传说）集中砸到莉娜的大炮上（实测可叠 +275%）；弩炮与撒旦优先镶「物品额外充能 +1」。",
+        tips: "吃玛尔斯「庆功宴」收益最高的顶级炮台！进 Boss 房先站进玛尔斯竞技场，趁清小怪瞬间叠满炽魂 + 多层庆功宴百分比攻击力，再对着科里奥克奇/真身倾泻大炮暴击；真身双倍滚轮逼近时直接大吹风自保或大推推拉身位。"
+      },
+      gyrocopter: {
+        shortTag: "✈️ 全能法克/炮台双修 · 可买法师克星",
+        souvenirs: ["火箭装置", "燃油阵列", "僚机徽章"],
+        items: ["item_mage_slayer", "item_greater_crit", "item_dc_vindicators_axe", "item_satanic", "item_wind_waker", "item_dc_ballista"],
+        gems: "法克流必把「装备基础属性 +%」全砸给原版法师克星（千万别合亲王短刀！）；零法克炮台流则把基础属性宝石全砸大炮或 7020 新古董复仇者之斧。",
+        tips: "高射火炮全屏 AOE 清小怪极快，完美触发玛尔斯竞技场「庆功宴」叠攻！若走法克流，自己高攻速挂 debuff 或把叠满宝石的法克直接共享给莉娜/风行，木偶王全套法伤瞬间变刮痧。"
+      },
+      sniper: {
+        shortTag: "🎯 超远射程炮台 · 弹鼓无脑站撸",
+        souvenirs: ["弹鼓", "短管枪筒", "高射炮弹"],
+        items: ["item_greater_crit", "item_dc_ballista", "item_satanic", "item_hurricane_pike", "item_wind_waker", "item_black_king_bar"],
+        gems: "「装备基础属性 +%」集中砸代达罗斯之殇（大炮）；弩炮/大吹风补「物品额外充能 +1」；技能石优先瞄准攻速与爆头伤害。",
+        tips: "超远攻击距离让他在玛尔斯盾墙后方极其安逸地输出，开「弹鼓」叠满攻速后配合玛尔斯大招杀怪加攻，Boss 血条融化极快；注意留大推推与大吹风躲真身贴脸滚轮与紫线。"
+      },
+      windrunner: {
+        shortTag: "🌪️ 远程法克+全局风行光环 · 双流派通吃",
+        souvenirs: ["散射棱镜", "带刃箭羽", "晴风细绳"],
+        items: ["item_mage_slayer", "item_greater_crit", "item_dc_ballista", "item_hurricane_pike", "item_wind_waker", "item_octarine_core"],
+        gems: "法克流主砸原版法师克星基础属性（绝不合亲王短刀）；副砸集中火力冷却/伤害与大吹风额外充能。",
+        tips: "集中火力超高攻速是全游最稳定的远程法克挂件，「带刃箭羽」还能把风行变成全队闪避光环大幅拉高容错，配合玛尔斯庆功宴打爆发同样一流。"
+      },
+      muerta: {
+        shortTag: "👻 法克炮台 · 越界无视物免暴力清场",
+        souvenirs: ["越界行者之衣", "神枪手燧发枪", "无休之弹"],
+        items: ["item_mage_slayer", "item_greater_crit", "item_mjollnir", "item_hurricane_pike", "item_wind_waker", "item_octarine_core"],
+        gems: "法克流全砸原版法师克星基础属性；技能石主拿神枪在手触发率、越界持续时间与冷却缩减。",
+        tips: "既能买法师克星又自带顶级弹跳爆发，开越界自带飞行移速躲地形极强；站在玛尔斯大招里清完一波小怪直接延长越界时间 + 叠满庆功宴攻击力。"
+      },
+      snapfire: {
+        shortTag: "🔥 散射铁手炮台 · 饼干救队友+高爆清场",
+        souvenirs: ["散射铁手", "翻糖饼干", "自动火炮"],
+        items: ["item_greater_crit", "item_dc_ballista", "item_satanic", "item_hurricane_pike", "item_wind_waker", "item_black_king_bar"],
+        gems: "「装备基础属性 +%」集中喂大炮；霹雳铁手次数/减甲宝石优先度极高；补大吹风额外充能。",
+        tips: "拿「散射铁手」后普攻同时轰 3 个目标，配合玛尔斯大招清怪叠攻速度极快；「翻糖饼干」还能在危急时刻把队友顶出滚轮轨道并回血。"
+      },
+      mirana: {
+        shortTag: "🌙 团队隐身魔抗+远程物理炮台",
+        souvenirs: ["旭日箭袋", "月行者鞍座", "唤星者之视"],
+        items: ["item_greater_crit", "item_dc_ballista", "item_satanic", "item_hurricane_pike", "item_wind_waker", "item_butterfly"],
+        gems: "大炮主吃「装备基础属性 +%」；跳跃充能与星落冷却石提升机动与清杂效率。",
+        tips: "「月行者鞍座」落地给周围队友套隐身 +20% 魔抗，本身高机动极难死；注意白虎商店买不到法师克星，走法克流需由 1 号位队友出法克后共享给她或队友挂。"
+      },
+      axe: {
+        shortTag: "🪓 难8实测最硬前排 · 仅3死吃10.7万伤",
+        souvenirs: ["血腥战旗", "血腥浓汤", "狂暴旋翼"],
+        items: ["item_pipe", "item_consecrated_wraps", "item_dc_paladin_sword", "item_arcane_blink", "item_dc_arcanists_armor", "item_treads_of_ermacor"],
+        gems: "优先给奥术师护甲/洞察烟斗镶「物品额外充能 +1」与「主动技能 +25%」；技能石优先狂战士之吼护甲/持续时间与反击螺旋。",
+        tips: "顶在炮台最前面用「血腥战旗」7秒持续嘲讽锁死所有精英怪与木偶小兵，直接帮队友拉进玛尔斯竞技场收割！「血腥浓汤」还能把吸血共享给 600 码内队友，全局稳如泰山。"
+      },
+      shredder: {
+        shortTag: "🪚 活性护甲铁人 · 锯链给队友套满盾",
+        souvenirs: ["生命锯链", "带刺护板", "扭曲锯刃"],
+        items: ["item_dc_arcanists_armor", "item_shivas_guard", "item_octarine_core", "item_wind_waker", "item_guardian_greaves", "item_bloodstone"],
+        gems: "奥术师护甲优先镶「物品额外充能 +1」+「主动强化」；技能石堆活性护甲上限与飞轮纯粹伤害。",
+        tips: "既是最硬的常规肉盾，又能商店直出奥术师护甲！拿「生命锯链」直接钩炮台队友，瞬间把满层活性护甲 + 高额护盾套在炮台身上，高难防暴毙神技。"
+      },
+      legion_commander: {
+        shortTag: "⚔️ 强攻驱散+奥术甲前排 · 友军共享勇气反击",
+        souvenirs: ["石堂城护手", "焚火烙印", "古铜军团徽章"],
+        items: ["item_dc_arcanists_armor", "item_assault", "item_satanic", "item_black_king_bar", "item_dc_paladin_sword", "item_ristuls_devotion"],
+        gems: "奥术师护甲镶「物品额外充能 +1」；强攻冷却与攻速/生命恢复宝石拉满。",
+        tips: "强攻自带强驱散（瞬间解精英怪控制/减益）和高额攻速回血，完美奶炮台；「石堂城护手」让全队攻击都有概率触发勇气之霎反击，兼顾前排坦度与团队增伤。"
+      },
+      dawnbreaker: {
+        shortTag: "☀️ 7020新英雄 · 全图大招救场+奥术甲",
+        souvenirs: ["脉冲星爆", "闪光重锤", "太阳能电池"],
+        items: ["item_dc_arcanists_armor", "item_guardian_greaves", "item_shivas_guard", "item_assault", "item_satanic", "item_black_king_bar"],
+        gems: "奥术师护甲镶「物品额外充能 +1」；天光现世冷却/治疗与熠熠生辉宝石优先。",
+        tips: "7020 超强新前排！大招全图飞降晕怪+群体奶血，配「脉冲星爆」落地 8 方向飞锤清场极猛；可直出奥术师护甲与卫士胫甲，是玛尔斯外的顶级团队容错副轴。"
+      },
+      spirit_breaker: {
+        shortTag: "🐂 法克+奥术甲双持前排 · 无限连环重击",
+        souvenirs: ["沉重骰子", "位面转移护手", "统帅华服"],
+        items: ["item_mage_slayer", "item_dc_arcanists_armor", "item_octarine_core", "item_wind_waker", "item_shivas_guard", "item_black_king_bar"],
+        gems: "全游极少数能同时直出「法师克星」与「奥术师护甲」的英雄！法克流先喂法克基础属性，零法克流给奥术甲上额外充能 +1。",
+        tips: "极度灵活的功能前排！冲锋打断精英怪关键施法，「位面转移护手」大招后 6 秒虚无仍能普攻安全挂法克，兼具控制、抗伤与双核团队装。"
+      },
+      largo: {
+        shortTag: "🐸 难8实测12万治疗核盾 · 双充能奥术甲专家",
+        souvenirs: ["无底食道", "跺脚节拍器", "绝唱乐谱"],
+        items: ["item_dc_arcanists_armor", "item_ristuls_devotion", "item_guardian_greaves", "item_wind_waker", "item_octarine_core", "item_shivas_guard"],
+        gems: "【本流派灵魂！】奥术师护甲务必镶嵌「物品额外充能 +1（传说）」+「物品主动技能 +25%」，大招期间两层群盾无缝顶穿真身二阶段！",
+        tips: "前期靠「无底食道」吃怪叠永久力量与护盾极其能抗，带队稳渡 1~2 幕；打 Boss 时全程跟紧炮台，卡着木偶王放双倍滚轮/全屏魔法弹幕前 1 秒连拍双层奥术师护甲 + 瑞斯图尔的奉献，团队几乎不掉血。"
+      },
+      oracle: {
+        shortTag: "🔮 虚妄保核+魔免反伤 · 直出奥术师护甲",
+        souvenirs: ["虚妄先知的手稿", "命运纺织者的丝线", "织焰者的火花"],
+        items: ["item_dc_arcanists_armor", "item_guardian_greaves", "item_wind_waker", "item_octarine_core", "item_shivas_guard", "item_pipe"],
+        gems: "奥术师护甲优先镶「物品额外充能 +1」+「主动强化」；技能石优先虚妄之诺冷却与持续时间。",
+        tips: "手握全游最强单保大招「虚妄之诺」+「命运敕令」100% 魔抗（配丝线还能 300% 魔法反伤），零法克体系下直接保着炮台在 Boss 技能雨里硬站桩输出！"
+      },
+      dazzle: {
+        shortTag: "💜 薄葬防暴毙+全体护盾 · 直出奥术师护甲",
+        souvenirs: ["掘墓人斗篷", "德尊护符", "虚无徽记"],
+        items: ["item_dc_arcanists_armor", "item_guardian_greaves", "item_wind_waker", "item_octarine_core", "item_hurricane_pike", "item_pipe"],
+        gems: "奥术师护甲镶「物品额外充能 +1」；技能石拉满薄葬冷却/范围与暗影波减甲治疗。",
+        tips: "薄葬+「掘墓人斗篷」（薄葬期间杀怪回血）与玛尔斯大招清怪配合天衣无缝！暗影波顺带削减 Boss 护甲，大幅放大物理炮台的大炮暴击伤害。"
+      },
+      keeper_of_the_light: {
+        shortTag: "💡 查克拉减CD加速玛尔斯大招 · 直出奥术甲",
+        souvenirs: ["念珠", "神圣法衣", "巫师法杖"],
+        items: ["item_dc_arcanists_armor", "item_octarine_core", "item_wind_waker", "item_guardian_greaves", "item_shivas_guard", "item_dc_spell_prism"],
+        gems: "奥术师护甲镶「物品额外充能 +1」；查克拉减 CD 与致盲之光护盾词条拉满。",
+        tips: "「念珠」让查克拉魔法一次给 2 个队友疯狂刷冷却+回蓝——直接让玛尔斯大招、炮台技能和自己奥术师护甲转得飞快，「神圣法衣」致盲还顺带套群盾！"
+      },
+      crystal_maiden: {
+        shortTag: "❄️ 全图套盾+全队回蓝光环 · 直出奥术甲",
+        souvenirs: ["霜冻吊坠", "微型冰屋", "北极外套"],
+        items: ["item_dc_arcanists_armor", "item_wind_waker", "item_black_king_bar", "item_octarine_core", "item_guardian_greaves", "item_shivas_guard"],
+        gems: "奥术师护甲镶「物品额外充能 +1」；冰霜新星全图套盾半径/冷却宝石优先。",
+        tips: "「霜冻吊坠」实现全图冰霜新星给队友无缝套冰盾，「微型冰屋」可对队友放回血冰封，配合奥术师护甲双盾保炮台非常舒适。"
+      },
+      bex: {
+        shortTag: "🐙 7020新英雄 · 尖啸全队40%双吸血+奥术甲",
+        souvenirs: ["诅咒口哨", "鲸吞宝珠", "繁殖裹布"],
+        items: ["item_dc_arcanists_armor", "item_guardian_greaves", "item_octarine_core", "item_wind_waker", "item_shivas_guard", "item_ristuls_devotion"],
+        gems: "奥术师护甲镶「物品额外充能 +1」；尖啸治疗/吸血与大招持续时间宝石优先。",
+        tips: "7020 顶级新辅助！拿「诅咒口哨」后尖啸直接给队友群奶 + 40% 物理与魔法双吸血，让炮台不用出撒旦也能瞬间吸满，还能直出奥术师护甲与大鞋。"
+      },
+      hoodwink: {
+        shortTag: "🐿️ 远程法克神辅/副核 · 满屏种树自动控场",
+        souvenirs: ["种子连发器", "强盗之网", "针叶铁蒺藜"],
+        items: ["item_mage_slayer", "item_greater_crit", "item_dc_ballista", "item_wind_waker", "item_octarine_core", "item_guardian_greaves"],
+        gems: "法克流把「装备基础属性 +%」全喂给原版法师克星（绝不合亲王短刀！）；副堆爆栗弹跳次数与网冷却。",
+        tips: "「种子连发器」普攻自动弹爆栗，全屏挂法师克星减伤极其轻松！本身还能顺带出卫士胫甲与大吹风，兼具控制、破法与副核输出。"
+      },
+      arc_warden: {
+        shortTag: "⚡ 双倍磁场+双倍法克/物品 · 上限极高",
+        souvenirs: ["双倍泡泡", "调谐核心", "爆火幽魂"],
+        items: ["item_mage_slayer", "item_greater_crit", "item_dc_ballista", "item_hurricane_pike", "item_wind_waker", "item_satanic"],
+        gems: "法克流全砸原版法师克星基础属性（本体+分身双重覆盖，且绝不合亲王短刀！）；炮台装优先大炮与弩炮。",
+        tips: "「双倍泡泡」两层磁场攻速可叠加，本体和无惩罚分身双倍放磁场罩住炮台队友，还能双倍开主动道具，后期爆发与功能性直接溢出。"
+      },
+      marci: {
+        shortTag: "🥊 法克+奥术甲全能双持 · 团队175%共享护盾",
+        souvenirs: ["皇家护卫肩带", "风暴束衣", "弹跳之靴"],
+        items: ["item_mage_slayer", "item_dc_arcanists_armor", "item_black_king_bar", "item_satanic", "item_greater_crit", "item_wind_waker"],
+        gems: "同时能直出法师克星与奥术师护甲！法克流主喂法克基础属性，也可顺带给奥术师护甲上额外充能 +1。",
+        tips: "「皇家护卫肩带」把护卫术变成 400 码团队光环（175% 护盾共享 + 友军打队长自动续盾）！怒拳破超高攻速挂法克极快，还能补奥术甲，顶级万能拼图。"
+      },
+      void_spirit: {
+        shortTag: "🌀 法克+全队异化躲滚轮急救包",
+        souvenirs: ["裂隙急救包", "跨维度之刃", "回荡手套"],
+        items: ["item_mage_slayer", "item_octarine_core", "item_wind_waker", "item_greater_crit", "item_satanic", "item_black_king_bar"],
+        gems: "法克流全砸原版法师克星基础属性；技能石主拿异化冷却与共鸣脉冲护盾值。",
+        tips: "「裂隙急救包」堪称神技——异化直接把周围甚至远处队友拉进 1.5 秒无敌灵扉并传送+治疗，木偶王真身放绝杀滚轮时一键全队躲避！"
+      },
+      kez: {
+        shortTag: "🦅 极速连斩法克核 · 全伤招架+团队渡鸦隐身",
+        souvenirs: ["能手之爪", "隼影护符", "共鸣打刀"],
+        items: ["item_mage_slayer", "item_greater_crit", "item_satanic", "item_black_king_bar", "item_wind_waker", "item_butterfly"],
+        gems: "法克流全砸原版法师克星基础属性；大炮吃次级基础属性宝石，技能石堆猛禽之舞与渡鸦冷却。",
+        tips: "「能手之爪」全类型伤害招架+50%吸血让他近战极其耐打，「隼影护符」把渡鸦之纱加成扩散给全队，高攻速贴脸挂满法克。"
+      },
+      troll_warlord: {
+        shortTag: "🪓 狂暴攻速战神 · 吃玛尔斯庆功宴直接劈死Boss",
+        souvenirs: ["迷幻盐", "狂暴乐队", "狂战士器具"],
+        items: ["item_greater_crit", "item_satanic", "item_dc_ballista", "item_black_king_bar", "item_wind_waker", "item_butterfly"],
+        gems: "「装备基础属性 +%」集中砸代达罗斯之殇；战斗专注持续时间与热血战魂层数宝石优先。",
+        tips: "「迷幻盐」大招期间杀人疯狂续时间（最高 +200%），全程免死站撸；切远程吃玛尔斯「庆功宴」叠攻，打单挑 Boss 的秒伤极其恐怖。"
+      },
+      ursa: {
+        shortTag: "🐻 怒意狂击叠伤怪物 · 激怒减伤硬扛Boss",
+        souvenirs: ["熊童军肩带", "横行之爪", "利爪撕碎者"],
+        items: ["item_greater_crit", "item_satanic", "item_black_king_bar", "item_wind_waker", "item_butterfly", "item_skadi"],
+        gems: "激怒冷却/持续与怒意狂击伤害宝石拉满，大炮吃基础属性宝石。",
+        tips: "「熊童军肩带」召唤 3 只无敌小熊疯狂帮叠怒意狂击，配合法克流队友把 Boss 法伤降成刮痧后，拍拍熊开大贴脸几秒融化木偶王。"
+      },
+      kunkka: {
+        shortTag: "⚓ 幽灵船全队45%延迟减伤 · 团战容错副轴",
+        souvenirs: ["小船", "船长舵轮", "铁帆弯刀"],
+        items: ["item_greater_crit", "item_satanic", "item_shivas_guard", "item_octarine_core", "item_wind_waker", "item_assault"],
+        gems: "幽灵船冷却/减伤与水刀伤害宝石优先，补大吹风额外充能。",
+        tips: "若不想玩玛尔斯，船长「小船」每发洪流都能顺带给全队套朗姆酒延迟减伤，清杂与团战防秒杀能力极强（但爆发上限仍不及玛尔斯庆功宴）。"
+      },
+      dark_seer: {
+        shortTag: "🟣 真空聚怪+复制墙+奔腾回血 · 直出奥术甲",
+        souvenirs: ["达玛瑞克斯的腰带", "量子指套", "袖珍镜"],
+        items: ["item_dc_arcanists_armor", "item_guardian_greaves", "item_shivas_guard", "item_octarine_core", "item_wind_waker", "item_pipe"],
+        gems: "奥术师护甲镶「物品额外充能 +1」；真空半径/冷却与离子外壳宝石优先。",
+        tips: "真空聚怪配合炮台 AOE 或玛尔斯大招极其爽快，「达玛瑞克斯的腰带」套奔腾跑路直接狂回血，还能直出奥术师护甲撑起全队防线。"
+      }
+    };
+
+    const ARCHETYPES = {
+      mars_turret: {
+        id: "mars_turret",
+        name: "零法克 · 玛尔斯 + 炮台 + 奥术护甲硬顶流",
+        bannerTitle: "🛡️ 为什么【玛尔斯】是零法克难 8 通关的绝对核心？（本地解包实锤）",
+        bannerDesc:
+          "哪怕全队<strong>1 件法师克星都不出</strong>（我们难 8 Match 9132744869 实测 0 法克通关！），只要核心锁死 <strong>玛尔斯（A 杖 + 纪念品「大角斗场」）</strong>：大招「热血竞技场」内<strong>每阵亡 1 个敌人</strong>，玛尔斯与<strong>场内所有友军（100% 满额共享）</strong>立刻回复 <strong>20% 最大血蓝</strong> + 获得<strong>可无限叠加的 +25% 攻击力</strong>（持续 10 秒，专属宝石再加 +10~25% 攻）！再由炮台站大招里顺手杀小怪直接叠出海啸级攻击力打核弹爆发+超高容错，辅以 <strong>双充能奥术师护甲</strong> 硬吃真身双倍滚轮即可正面打穿！",
+        pills: [
+          { text: "🔥 玛尔斯 A 杖：杀怪全队 +25% 攻（可叠加）+ 20% 血蓝", cls: "" },
+          { text: "🏛️ 大角斗场：2~3 层盾墙加成叠加", cls: "" },
+          { text: "🛡️ 必配：奥术师护甲 + 额外充能 +1", cls: "ok" },
+          { text: "💥 全队基础属性宝石全喂炮台大炮", cls: "ok" }
+        ],
+        presets: [
+          { label: "🏆 难8实测原班（玛尔斯+莉娜+斧王+朗戈）", team: ["mars", "lina", "axe", "largo"] },
+          { label: "✈️ 高爆变阵（玛尔斯+直升机+伐木机+神谕）", team: ["mars", "gyrocopter", "shredder", "oracle"] },
+          { label: "☀️ 新英雄版（玛尔斯+狙击手+破晓+贝格至友）", team: ["mars", "sniper", "dawnbreaker", "bex"] }
+        ],
+        slots: [
+          {
+            role: "位 1 · 核心引擎（大招叠攻+回血）",
+            hint: "强烈首选玛尔斯（独一档 A 杖「庆功宴」杀怪加攻+回血，炮台爆发与容错双核心）；实在没选再用其他团战轴心平替。",
+            primary: ["mars"],
+            alts: ["dawnbreaker", "kunkka", "dark_seer"]
+          },
+          {
+            role: "位 2 · 远程核弹炮台（吃叠攻打Boss）",
+            hint: "站在玛尔斯竞技场内清小怪叠满攻击力，全队把「装备基础属性 +%」宝石喂给炮台大炮，直接压崩 Boss 两阶段。",
+            primary: ["lina", "gyrocopter", "sniper"],
+            alts: ["windrunner", "muerta", "snapfire", "mirana", "troll_warlord"]
+          },
+          {
+            role: "位 3 · 前排硬肉（拉仇恨/聚怪进圈）",
+            hint: "顶在炮台前方嘲讽锁怪、吃精英爆发，把小怪聚进玛尔斯竞技场给炮台当叠攻充电宝，同时补团队光环/副盾。",
+            primary: ["axe", "shredder", "dawnbreaker"],
+            alts: ["legion_commander", "spirit_breaker", "marci", "kunkka"]
+          },
+          {
+            role: "位 4 · 前期辅 / 奥术师护甲核盾",
+            hint: "以下全部英雄商店均可直出【奥术师护甲 (8,250g)】！务必镶嵌「物品额外充能 +1（传说）」+「主动强化 +25%」硬顶真身爆发。",
+            primary: ["largo", "oracle", "bex"],
+            alts: ["dazzle", "keeper_of_the_light", "crystal_maiden", "dark_seer"]
+          }
+        ],
+        phases: [
+          {
+            title: "① 1~2 幕发育与宝石分配铁律",
+            text: "前期靠 4 号位（朗戈/贝格/神谕）和 3 号位前排稳线；第 1 幕刷新仅 50g 多找核心纪念品（玛尔斯必找「大角斗场」）。全队刷到的「装备基础属性 +%」宝石全部扔给 2 号位炮台的大炮，「物品额外充能 +1」优先给 4 号位奥术师护甲 + 全队风之杖！"
+          },
+          {
+            title: "② 终局战 1：科里奥克奇一阶段",
+            text: "玛尔斯第一时间开 A 杖竞技场把 Boss 与刷出的小怪一起框住——炮台站进圈内顺手清掉小怪，立刻触发多层「庆功宴」（每次杀怪全队 +25% 攻击力 & 回 20% 血蓝），伤害直接翻倍！前排拉住外围精英，4 号位卡 Boss 弹幕开第 1 层奥术师护甲保炮台站桩速压。"
+          },
+          {
+            title: "③ 终局战 2：木偶王真身狂暴（THE ENCORE）",
+            text: "二阶段全屏双倍金色滚轮 + 紫线爆发无视 BKB！不要硬吃滚轮：先拍第 1 层奥术师护甲抗前排爆发 → 滚轮贴脸瞬间直接开【风之杖】飞天硬穿 → 落地马上接第 2 层充能奥术师护甲 + 玛尔斯竞技场杀小怪瞬间把全队血蓝抬满并叠满攻击力，两轮爆发直接收割！"
+          }
+        ]
+      },
+      mage_slayer: {
+        id: "mage_slayer",
+        name: "法师克星逃课速通流（难 5 ~ 难 8+ 最省心）",
+        bannerTitle: "🔮 为什么【法师克星流】是难 5+ 冲榜与带萌新最稳的逃课解法？",
+        bannerDesc:
+          "全队锁定 <strong>9 位商店可买亲王短刀的英雄</strong> 之一，合出 <strong>原版法师克星 (3,100g)</strong> 后<strong>千万不要合成亲王短刀（合成会丢失 40% 法术减伤被动！）</strong>，把全队「装备基础属性 +%」宝石砸满法师克星（实测可叠至接近 100% 法术减伤，<strong>连真身金色滚轮也吃满原版法克减伤！</strong>），甚至可以把法克直接<strong>共享扔给攻速最快的远程炮台</strong>挂 debuff！若 3 号位再搭 <strong>玛尔斯</strong>，还能同步白嫖大招杀怪叠攻 + 回血，既不掉血又秒 Boss！",
+        pills: [
+          { text: "🔮 原版法克 + 基础属性宝石 ≈ 法伤归零", cls: "ok" },
+          { text: "⚠️ 绝对不要合成亲王短刀！", cls: "" },
+          { text: "🤝 可直接把法克扔给高攻速远程队友共享", cls: "ok" },
+          { text: "🔥 3 号位配玛尔斯 = 逃课 + 叠攻双倍快乐", cls: "" }
+        ],
+        presets: [
+          { label: "🔮 难5~8全能王（直升机+莉娜+玛尔斯+朗戈）", team: ["gyrocopter", "lina", "mars", "largo"] },
+          { label: "🏹 双远程安逸流（风行者+狙击手+伐木机+贝格）", team: ["windrunner", "sniper", "shredder", "bex"] },
+          { label: "⚡ 物理暴力逃课（琼英碧灵+巨魔+玛尔斯+神谕）", team: ["muerta", "troll_warlord", "mars", "oracle"] }
+        ],
+        slots: [
+          {
+            role: "位 1 · 法克工具人 / 破法核（必选 9 人池）",
+            hint: "以下 9 位是全游唯一商店能买【法师克星】的英雄！合出法克立刻锁死不升级亲王短刀，优先选远程高攻速位。",
+            primary: ["gyrocopter", "windrunner", "hoodwink", "muerta"],
+            alts: ["arc_warden", "marci", "spirit_breaker", "void_spirit", "kez"]
+          },
+          {
+            role: "位 2 · 爆发主炮台 / Boss 终结者",
+            hint: "法克把 Boss 伤害削成刮痧后，你需要一个极致输出的炮台尽快打穿木偶王与精英怪（也可以由 1 号位把法克共享给他挂！）。",
+            primary: ["lina", "sniper", "troll_warlord"],
+            alts: ["gyrocopter", "muerta", "windrunner", "snapfire", "ursa", "mirana"]
+          },
+          {
+            role: "位 3 · 强控叠攻 / 铁壁前排",
+            hint: "首选玛尔斯（大招杀怪全队叠 +25% 攻击力+回血，极大缩短 Boss 战）；也可用斧王/伐木机/破晓稳稳顶住前排。",
+            primary: ["mars", "axe", "shredder"],
+            alts: ["dawnbreaker", "legion_commander", "dark_seer", "kunkka"]
+          },
+          {
+            role: "位 4 · 奶盾辅助 / 奥术甲双保险",
+            hint: "防止高难精英词缀（爆裂尸体/炸弹）和偷装备宝箱翻车，补齐奥术师护甲/卫士胫甲/大吹风兜底。",
+            primary: ["largo", "bex", "oracle"],
+            alts: ["dazzle", "keeper_of_the_light", "crystal_maiden", "marci"]
+          }
+        ],
+        phases: [
+          {
+            title: "① 法克制作、强化与共享铁律",
+            text: "1 号位第 1~2 幕尽快攒出原版【法师克星 (3,100g)】（配方：坚韧球 + 抗魔斗篷 + 攻击之爪 + 淬毒之珠），立刻停止升级亲王短刀！全队把「装备基础属性 +%」宝石全给法克持有者；如果 1 号位是近战（如白牛/玛西/凯），进 Boss 房前可以直接把叠满宝石的法克拖到地上共享给远程炮台佩戴！"
+          },
+          {
+            title: "② 防翻车红线：偷装备宝箱 & 高难精英",
+            text: "法克只能减免法术伤害，不能防物理重击和机制杀！遇到「偷装备宝箱」千万远离别让法克被偷走；打爆裂尸体/美杜莎石化/炸弹精英怪时靠 3 号位嘲讽/控场 + 4 号位奥术师护甲兜底，全队备好风之杖。"
+          },
+          {
+            title: "③ Boss 双阶段挂满 debuff 站撸收割",
+            text: "无论是科里奥克奇一阶段还是木偶王真身二阶段（含双倍金色滚轮！），只要远程法克手全程保持普攻不断 debuff（持续 3 秒），Boss 的法伤基本归零！如果队里有玛尔斯，开大把小怪圈死给全队叠满「庆功宴」攻击力，2 分钟内轻松无伤带走！"
+          }
+        ]
+      }
+    };
+
+    const cbState = {
+      arch: "mars_turret",
+      team: ["mars", "lina", "axe", "largo"],
+      activeSlot: 0
+    };
+
+    function getArch() { return ARCHETYPES[cbState.arch]; }
+
+    function renderCB() {
+      const arch = getArch();
+
+      // Tabs
+      document.querySelectorAll("#cb-arch-tabs .cb-arch-btn").forEach((b) => {
+        const on = b.dataset.arch === cbState.arch;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+
+      // Banner
+      $("cb-banner").innerHTML = `
+        <div class="cb-banner-title">${arch.bannerTitle}</div>
+        <div class="cb-banner-desc">${arch.bannerDesc}</div>
+        <div class="cb-banner-pills">
+          ${arch.pills.map((p) => `<span class="cb-mech-pill ${p.cls}">${esc(p.text)}</span>`).join("")}
+        </div>
+      `;
+
+      // Presets
+      $("cb-presets").innerHTML =
+        `<span class="cb-preset-label">⚡ 一键载入满配：</span>` +
+        arch.presets.map((pr, idx) => `<button class="cb-preset-btn" data-cb-preset="${idx}">${esc(pr.label)}</button>`).join("");
+
+      // 4 Slots
+      $("cb-slots").innerHTML = arch.slots.map((sl, i) => {
+        const slug = cbState.team[i];
+        const h = slug ? HERO_MAP[slug] : null;
+        const g = slug ? HERO_GUIDES[slug] : null;
+        const isActive = cbState.activeSlot === i;
+        return `
+          <div class="cb-slot ${isActive ? "active" : ""} ${h ? "filled" : ""}" data-cb-slot="${i}">
+            <div class="cb-slot-top">
+              <span class="cb-slot-step">第 ${i + 1} 位 · ${h ? "已锁定" : (isActive ? "正在选人..." : "待选择")}</span>
+              ${h ? `<button class="cb-slot-clear" data-cb-clear="${i}" title="移除该位英雄并重选">×</button>` : ""}
+            </div>
+            <div class="cb-slot-role">${esc(sl.role)}</div>
+            ${h ? `
+              <div class="cb-slot-hero">
+                <img src="${imgUrl(h.icon)}" alt="${esc(h.cn)}" />
+                <div style="min-width:0;">
+                  <div class="cb-slot-hero-name">${esc(h.cn)}</div>
+                  <div class="cb-slot-hero-sub">${esc(g?.shortTag || h.en)}</div>
+                </div>
+              </div>
+            ` : `
+              <div class="cb-slot-empty">👆 点击下方推荐英雄或平替填入</div>
+            `}
+          </div>
+        `;
+      }).join("");
+
+      // Live Synergy Diagnostics (computed directly from real catalog.json shop pools!)
+      const picked = cbState.team.filter(Boolean);
+      const msCarriers = picked.filter((s) => MAGE_SLAYER_HEROES.has(s));
+      const arcCarriers = picked.filter((s) => ARCANIST_HEROES.has(s));
+      const hasMars = picked.includes("mars");
+      const turretPool = new Set(["lina", "gyrocopter", "sniper", "windrunner", "muerta", "snapfire", "mirana", "troll_warlord", "arc_warden", "hoodwink"]);
+      const turrets = picked.filter((s) => turretPool.has(s));
+
+      const synCards = [
+        {
+          title: "⚔️ 玛尔斯大招叠攻核心",
+          status: hasMars ? "ok" : (cbState.arch === "mars_turret" ? "miss" : "warn"),
+          badge: hasMars ? "已激活 ✓" : (cbState.arch === "mars_turret" ? "强烈建议补上" : "可选升级"),
+          val: hasMars
+            ? "玛尔斯 A 杖杀怪全队 +25% 攻（无限叠）+ 20% 血蓝，炮台爆发与容错拉满！"
+            : "当前未选玛尔斯：缺少大招庆功宴叠加攻击力与瞬间回血，Boss 战时间会拉长。"
+        },
+        {
+          title: "🛡️ 奥术师护甲直出池",
+          status: arcCarriers.length >= 2 ? "ok" : (arcCarriers.length === 1 ? "ok" : "miss"),
+          badge: arcCarriers.length ? `${arcCarriers.length} 人可买 ✓` : "缺护甲位！",
+          val: arcCarriers.length
+            ? `可直出：${arcCarriers.map((s) => HERO_MAP[s]?.cn || s).join("、")}（建议至少 1 人镶额外充能 +1）`
+            : "当前无直出奥术师护甲英雄！零法克体系务必在第 3/4 位补朗戈/斧王/神谕/伐木机等。"
+        },
+        {
+          title: "🔮 法师克星覆盖检测",
+          status: msCarriers.length ? "ok" : (cbState.arch === "mage_slayer" ? "miss" : "warn"),
+          badge: msCarriers.length ? `${msCarriers.length} 人可买 ✓` : (cbState.arch === "mage_slayer" ? "缺法克英雄！" : "零法克模式"),
+          val: msCarriers.length
+            ? `可买原版法克：${msCarriers.map((s) => HERO_MAP[s]?.cn || s).join("、")}（记得绝不合亲王短刀！）`
+            : (cbState.arch === "mage_slayer"
+                ? "法克流至少需在 1 号位选 1 名 9 人法克池英雄（直升机/风行/小松鼠/小枪等）！"
+                : "零法克硬顶配置：靠双充能奥术师护甲 + 全队风之杖 + 玛尔斯庆功宴正面打穿！")
+        },
+        {
+          title: "💥 远程炮台 Boss 火力",
+          status: turrets.length >= 1 ? "ok" : "miss",
+          badge: turrets.length ? `${turrets.length} 名核心 ✓` : "缺爆发炮台！",
+          val: turrets.length
+            ? `主力输出：${turrets.map((s) => HERO_MAP[s]?.cn || s).join("、")}（全队装备基础属性宝石优先喂其大炮）`
+            : "当前缺少远程高 DPS 炮台，建议在第 2 位补莉娜 / 直升机 / 狙击手 / 风行者。"
+        }
+      ];
+      $("cb-synergy").innerHTML = synCards.map((c) => `
+        <div class="cb-syn-card ${c.status}">
+          <div class="cb-syn-head"><span>${c.title}</span><span>${c.badge}</span></div>
+          <div class="cb-syn-val">${esc(c.val)}</div>
+        </div>
+      `).join("");
+
+      // Guided Hero Picker for current activeSlot
+      const slotDef = arch.slots[cbState.activeSlot];
+      const currentSlug = cbState.team[cbState.activeSlot];
+      const usedOther = new Set(cbState.team.filter((s, idx) => s && idx !== cbState.activeSlot));
+      const allCands = [
+        ...slotDef.primary.map((s) => ({ slug: s, tier: "t0" })),
+        ...slotDef.alts.map((s) => ({ slug: s, tier: "alt" }))
+      ];
+
+      // Dynamic synergy hint for this step
+      let dynamicTip = slotDef.hint;
+      if (picked.length > 0 && !currentSlug) {
+        if (cbState.arch === "mars_turret" && !arcCarriers.length && cbState.activeSlot === 3) {
+          dynamicTip = "⚡ 检测到前 3 位还缺【奥术师护甲】核心盾位，下面推荐的 4 号位全部可商店直出奥术师护甲！";
+        } else if (cbState.arch === "mars_turret" && hasMars && cbState.activeSlot === 1) {
+          dynamicTip = "🔥 已锁定玛尔斯！下面为你优先推荐最能吃满「庆功宴」杀怪加攻击力爆发的远程炮台与平替：";
+        } else if (cbState.arch === "mage_slayer" && msCarriers.length && cbState.activeSlot === 2) {
+          dynamicTip = `🔮 已由【${HERO_MAP[msCarriers[0]]?.cn}】解决法师克星！第 3 位强烈推荐补【玛尔斯】吃大招杀怪加攻，或选硬前排保排：`;
+        }
+      }
+
+      $("cb-picker").innerHTML = `
+        <div class="cb-picker-head">
+          <div>
+            <div class="cb-picker-title">👇 第 ${cbState.activeSlot + 1} 步 / 共 4 步：选择【${esc(slotDef.role)}】与平替英雄</div>
+            <div class="cb-picker-sub">${esc(dynamicTip)}</div>
+          </div>
+          <span style="font-size:12px;color:var(--dim);">已搭 ${picked.length} / 4 人 · 点英雄自动跳下一空位</span>
+        </div>
+        <div class="cb-pick-grid">
+          ${allCands.map((cand) => {
+            const h = HERO_MAP[cand.slug];
+            if (!h) return "";
+            const g = HERO_GUIDES[cand.slug];
+            const isSel = currentSlug === cand.slug;
+            const isUsed = usedOther.has(cand.slug);
+            const extraBadges = [];
+            if (cand.tier === "t0") extraBadges.push(`<span class="cb-tier-badge t0">⭐ 首选</span>`);
+            else extraBadges.push(`<span class="cb-tier-badge alt">🔄 平替</span>`);
+            if (MAGE_SLAYER_HEROES.has(cand.slug)) extraBadges.push(`<span class="cb-tier-badge alt" style="color:#d8b2ff;border-color:rgba(216,178,255,0.4);">法克</span>`);
+            if (ARCANIST_HEROES.has(cand.slug)) extraBadges.push(`<span class="cb-tier-badge alt" style="color:#9ae5ad;border-color:rgba(154,229,173,0.4);">奥术甲</span>`);
+            return `
+              <button class="cb-pick-card ${isSel ? "selected" : ""} ${isUsed ? "used-elsewhere" : ""}" data-cb-pick="${cand.slug}" ${isUsed ? "disabled" : ""}>
+                <img src="${imgUrl(h.icon)}" alt="${esc(h.cn)}" />
+                <div class="cb-pick-info">
+                  <div class="cb-pick-name">${esc(h.cn)} ${extraBadges.join("")}</div>
+                  <div class="cb-pick-note">${isUsed ? "已在其他位置选中" : esc(g?.shortTag || h.en)}</div>
+                </div>
+              </button>
+            `;
+          }).join("")}
+        </div>
+      `;
+
+      // Complete Playbook Output
+      const teamTitle = picked.length === 4
+        ? `✅ 当前 4 人通关阵容已成型：${cbState.team.map((s) => HERO_MAP[s]?.cn || "?").join(" + ")}`
+        : `🛠️ 实时配队攻略预览（已选 ${picked.length}/4 人，选满 4 人自动补齐完整分工）`;
+
+      const heroCardsHtml = cbState.team.map((slug, idx) => {
+        if (!slug) {
+          return `
+            <div class="cb-hcard" style="opacity:0.6;border-style:dashed;justify-items:center;align-content:center;min-height:160px;text-align:center;">
+              <div style="font-size:13.5px;font-weight:700;color:var(--muted);">第 ${idx + 1} 位【${esc(arch.slots[idx].role)}】待选择</div>
+              <button class="btn-ghost cb-sm-btn" data-cb-jump-slot="${idx}">👆 去选择该位置英雄</button>
+            </div>
+          `;
+        }
+        const h = HERO_MAP[slug];
+        const g = HERO_GUIDES[slug];
+        if (!h || !g) return "";
+        const itemChips = g.items.map((iid) => {
+          const it = ITEM_MAP[iid];
+          if (!it) return "";
+          return `<button class="cb-item-chip" data-cb-item="${iid}" title="点击去英雄装备池查看 ${esc(it.cn)} 合成配方">
+            ${it.icon ? `<img src="${imgUrl(it.icon)}" alt="${esc(it.cn)}" />` : ""}
+            <span>${esc(it.cn)}</span>
+          </button>`;
+        }).join("");
+
+        const relicChips = g.souvenirs.map((rTitle) => {
+          const rEntry = DATA.entries.find((e) => e.category === "relic" && e.title === rTitle);
+          return `<button class="cb-relic-chip" data-cb-relic="${esc(rEntry ? rEntry.id : "")}" data-cb-relic-q="${esc(rTitle)}" title="点击去主图鉴查看「${esc(rTitle)}」详细数值">✧ ${esc(rTitle)}</button>`;
+        }).join("");
+
+        return `
+          <div class="cb-hcard">
+            <div class="cb-hcard-head">
+              <div class="cb-hcard-id">
+                <img src="${imgUrl(h.icon)}" alt="${esc(h.cn)}" />
+                <div>
+                  <div class="cb-hcard-title">${esc(h.cn)} <span style="font-size:12px;color:var(--dim);font-weight:500;">${esc(h.en)}</span></div>
+                  <div class="cb-hcard-role">位 ${idx + 1} · ${esc(arch.slots[idx].role)}</div>
+                </div>
+              </div>
+              <button class="clear-btn cb-sm-btn" data-cb-jump-slot="${idx}">换平替</button>
+            </div>
+            <div class="cb-hcard-sec">
+              <div class="cb-hcard-lbl">✧ 纪念品优先级（点击直查图鉴详情）</div>
+              <div class="cb-chip-row">${relicChips}</div>
+            </div>
+            <div class="cb-hcard-sec">
+              <div class="cb-hcard-lbl">⚔️ 核心出装路线（点击直查 7.42 合成配方）</div>
+              <div class="cb-chip-row">${itemChips}</div>
+            </div>
+            <div class="cb-hcard-sec">
+              <div class="cb-hcard-lbl">💎 宝石镶嵌重点</div>
+              <div class="cb-gem-text">${esc(g.gems)}</div>
+            </div>
+            <div class="cb-hcard-sec">
+              <div class="cb-hcard-lbl">🎯 实战打法要点</div>
+              <div class="cb-tip-text">${esc(g.tips)}</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      $("cb-playbook").innerHTML = `
+        <div class="cb-team-guide">
+          <h3>${esc(teamTitle)}</h3>
+          <div class="cb-phase-grid">
+            ${arch.phases.map((ph) => `
+              <div class="cb-phase-box">
+                <strong>${esc(ph.title)}</strong>
+                <p>${esc(ph.text)}</p>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+        <div class="cb-hero-cards">${heroCardsHtml}</div>
+      `;
+
+      // Bind dynamic interactive events
+      $("cb-presets").querySelectorAll("[data-cb-preset]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const pr = arch.presets[parseInt(btn.dataset.cbPreset, 10)];
+          if (!pr) return;
+          cbState.team = pr.team.slice();
+          cbState.activeSlot = 0;
+          renderCB();
+        });
+      });
+
+      $("cb-slots").querySelectorAll("[data-cb-slot]").forEach((el) => {
+        el.addEventListener("click", (ev) => {
+          if (ev.target.closest("[data-cb-clear]")) return;
+          cbState.activeSlot = parseInt(el.dataset.cbSlot, 10);
+          renderCB();
+        });
+      });
+
+      $("cb-slots").querySelectorAll("[data-cb-clear]").forEach((btn) => {
+        btn.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          const idx = parseInt(btn.dataset.cbClear, 10);
+          cbState.team[idx] = "";
+          cbState.activeSlot = idx;
+          renderCB();
+        });
+      });
+
+      $("cb-picker").querySelectorAll("[data-cb-pick]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const slug = btn.dataset.cbPick;
+          cbState.team[cbState.activeSlot] = slug;
+          // Auto-advance to the next empty slot so the user builds a full 4-hero comp smoothly!
+          const nextEmpty = cbState.team.findIndex((s) => !s);
+          if (nextEmpty >= 0) cbState.activeSlot = nextEmpty;
+          renderCB();
+        });
+      });
+
+      $("cb-playbook").querySelectorAll("[data-cb-jump-slot]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          cbState.activeSlot = parseInt(btn.dataset.cbJumpSlot, 10);
+          renderCB();
+          $("cb-picker").scrollIntoView({ behavior: "smooth", block: "center" });
+        });
+      });
+
+      $("cb-playbook").querySelectorAll("[data-cb-item]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (window.__openShopMatrixItem) window.__openShopMatrixItem(btn.dataset.cbItem);
+        });
+      });
+
+      $("cb-playbook").querySelectorAll("[data-cb-relic]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const eid = btn.dataset.cbRelic;
+          const q = btn.dataset.cbRelicQ;
+          state.category = "relic";
+          state.hero = "";
+          state.patchOnly = false;
+          state.entryId = eid || "";
+          state.q = eid ? "" : q;
+          state.page = 1;
+          render();
+          $("catalog").scrollIntoView({ behavior: "smooth" });
+        });
+      });
+    }
+
+    // Bind static controls once
+    document.querySelectorAll("#cb-arch-tabs .cb-arch-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const nextArch = btn.dataset.arch;
+        if (cbState.arch === nextArch) return;
+        cbState.arch = nextArch;
+        cbState.team = ARCHETYPES[nextArch].presets[0].team.slice();
+        cbState.activeSlot = 0;
+        renderCB();
+      });
+    });
+
+    $("cb-reset").addEventListener("click", () => {
+      cbState.team = ["", "", "", ""];
+      cbState.activeSlot = 0;
+      renderCB();
+    });
+
+    $("cb-copy-plan").addEventListener("click", async () => {
+      const arch = getArch();
+      const lines = [
+        `【迷幻奇境 难5+/疯魔通关配队】${arch.name}`,
+        `阵容：${cbState.team.map((s, i) => `位${i + 1}:${s ? (HERO_MAP[s]?.cn || s) : "待定"}`).join(" | ")}`,
+        ""
+      ];
+      cbState.team.forEach((s, i) => {
+        if (!s) return;
+        const h = HERO_MAP[s];
+        const g = HERO_GUIDES[s];
+        if (!h || !g) return;
+        const its = g.items.map((id) => ITEM_MAP[id]?.cn || id).join(" / ");
+        lines.push(`• 位${i + 1} ${h.cn}：纪念品【${g.souvenirs.join(" > ")}】｜出装【${its}】｜宝石：${g.gems}`);
+      });
+      lines.push("", "🌐 在线互动配队器 & 7022 全量图鉴：https://dota2midway.site （KOOK开黑 ID: 43627612）");
+      try {
+        await navigator.clipboard.writeText(lines.join("\n"));
+        $("cb-copy-plan").textContent = "已复制配队攻略 ✓";
+        setTimeout(() => { $("cb-copy-plan").textContent = "📋 复制文字版攻略给队友"; }, 1800);
+      } catch {
+        window.prompt("复制文字版配队攻略：", lines.join("\n"));
+      }
+    });
+
+    renderCB();
   }
 
   init().catch((err) => { $("result-meta").textContent = "加载 catalog.json 失败：" + err.message; });
