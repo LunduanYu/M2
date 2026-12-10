@@ -803,9 +803,7 @@
     $("cta-patch").addEventListener("click", () => { state.category = ""; state.hero = ""; state.q = ""; state.entryId = ""; state.patchOnly = true; state.page = 1; render(); $("catalog").scrollIntoView({ behavior: "smooth" }); });
     $("cta-antiques").addEventListener("click", () => { state.category = "antique"; state.hero = ""; state.q = ""; state.entryId = ""; state.patchOnly = false; state.page = 1; render(); $("catalog").scrollIntoView({ behavior: "smooth" }); });
     $("cta-relics").addEventListener("click", () => { state.category = "relic"; state.hero = ""; state.q = ""; state.entryId = ""; state.patchOnly = false; state.page = 1; render(); $("catalog").scrollIntoView({ behavior: "smooth" }); });
-    if ($("nav-relics")) $("nav-relics").addEventListener("click", (ev) => { ev.preventDefault(); $("cta-relics").click(); });
     if ($("nav-antiques")) $("nav-antiques").addEventListener("click", (ev) => { ev.preventDefault(); $("cta-antiques").click(); });
-    if ($("nav-events")) $("nav-events").addEventListener("click", (ev) => { ev.preventDefault(); applyQuick("event_changed"); });
     document.querySelectorAll("[data-quick]").forEach((el) => {
       el.addEventListener("click", (ev) => { ev.preventDefault(); applyQuick(el.dataset.quick); });
     });
@@ -1089,13 +1087,28 @@
         return;
       }
       const selObjs = smState.selectedItems.map((id) => ITEM_MAP[id]).filter(Boolean);
-      // Compute hero intersection across all selected items (excluding lto_only unless no regular heroes)
+      // Compute hero intersection across all selected items
       let matched = DATA.heroes.map((h) => h.slug);
       selObjs.forEach((it) => {
         const set = itemHeroesSet(it);
         if (it.kind === "lto_only" && set.size === 0) return; // all 31 via LTO
         matched = matched.filter((slug) => set.has(slug));
       });
+      // Also compute LTO-inclusive intersection when any selected item is in global LTO pool
+      const hasLtoSel = selObjs.some((x) => x.lto_global);
+      let ltoMatched = [];
+      if (hasLtoSel) {
+        ltoMatched = DATA.heroes.map((h) => h.slug);
+        selObjs.forEach((it) => {
+          if (it.lto_global) return; // reachable by all 31 heroes via LTO
+          const set = itemHeroesSet(it);
+          ltoMatched = ltoMatched.filter((slug) => set.has(slug));
+        });
+      }
+      const displayHeroes = matched.length ? matched : ltoMatched;
+      const usingLtoFallback = !matched.length && ltoMatched.length > 0;
+      const singleAllLto = selObjs.length === 1 && selObjs[0].lto_global && selObjs[0].kind !== "lto_only";
+      const hasMageSlayer = selObjs.some((x) => x.id === "item_mage_slayer");
 
       const ltoGlobalNames = selObjs.filter((x) => x.lto_global).map((x) => x.cn);
       const chipsHtml = selObjs.map((it) => `
@@ -1106,13 +1119,15 @@
         </button>
       `).join("");
 
-      const heroesHtml = matched.length
-        ? `<div class="sm-match-heroes">${matched.map((slug) => {
+      const heroesHtml = displayHeroes.length
+        ? `<div class="sm-match-heroes">${displayHeroes.map((slug) => {
             const h = HERO_MAP[slug];
             if (!h) return "";
             const rows = selObjs.map((it) => {
               const st = heroItemSourceTags(slug, it);
-              if (!st && it.lto_global) return `<span class="sm-src-tag sm-src-lto">${esc(it.cn)}: 限时特惠</span>`;
+              if (!st && it.lto_global) return selObjs.length > 1
+                ? `<div style="font-size:11px;color:var(--muted);margin-top:3px;"><strong>${esc(it.cn)}</strong>：<span class="sm-src-tag sm-src-lto">限时特惠全员可刷</span></div>`
+                : `<div class="sm-src-tags"><span class="sm-src-tag sm-src-lto">限时特惠全员可刷</span></div>`;
               return selObjs.length > 1
                 ? `<div style="font-size:11px;color:var(--muted);margin-top:3px;"><strong>${esc(it.cn)}</strong>：${st}</div>`
                 : `<div class="sm-src-tags">${st}</div>`;
@@ -1127,9 +1142,14 @@
               </div>
             `;
           }).join("")}</div>`
-        : `<div style="color:#ff9e9e;font-size:13px;padding:6px 2px;">没有单一英雄的常规商店池同时包含以上全部 ${selObjs.length} 件装备（可点击上方装备标签移除其中一件再查）。</div>`;
+        : `<div style="color:#ff9e9e;font-size:13px;padding:6px 2px;">没有单一英雄的商店池同时包含以上全部 ${selObjs.length} 件装备（可点击上方装备标签移除其中一件再查）。</div>`;
 
       const recipesHtml = `<div class="sm-recipes-stack">${selObjs.map((it) => renderRecipeBox(it)).join("")}</div>`;
+      const reachBadgeText = usingLtoFallback
+        ? `常规池 0 位 · ⚡ 含限时特惠 ${ltoMatched.length} / 31 位可组合`
+        : singleAllLto
+          ? `常规池 ${matched.length} 位 · ⚡ 限时特惠全 31 位可刷`
+          : `${matched.length} / 31 位英雄可买`;
 
       panel.innerHTML = `
         <div class="sm-sel-panel">
@@ -1137,12 +1157,13 @@
             <div class="sm-sel-chips">
               <span style="font-size:13px;font-weight:700;color:var(--ink);">已选装备（${selObjs.length}）：</span>
               ${chipsHtml}
-              <span class="badge b-new">${matched.length} / 31 位英雄可买</span>
+              <span class="badge b-new">${reachBadgeText}</span>
             </div>
             <button class="clear-btn" id="sm-unpick-all" style="padding:4px 10px;font-size:12px;">清空选中</button>
           </div>
           ${recipesHtml}
-          ${ltoGlobalNames.length ? `<div style="font-size:12px;color:#8ad3ff;">⚡ 提示：<strong>${esc(ltoGlobalNames.join("、"))}</strong> 同时位于「限时特惠全员池」，除下列常规商店池英雄外，其余英雄也有概率在限时特惠栏刷到。</div>` : ""}
+          ${ltoGlobalNames.length ? `<div style="font-size:12px;color:#8ad3ff;">⚡ 提示：<strong>${esc(ltoGlobalNames.join("、"))}</strong> 位于「27 件全局限时特惠池」，<strong>全 31 位英雄</strong>（含斧王、火枪等非常规池英雄）均有概率在商店「限时特惠槽」直接刷出！${usingLtoFallback ? "（下方已自动按「常规池 + 限时特惠」为你列出可组合英雄）" : ""}</div>` : ""}
+          ${hasMageSlayer ? `<div style="font-size:12px;color:var(--green);">💡 <strong>实测跨池黑科技</strong>：除下列 9 位常规池稳出英雄外，其余 22 位英雄若在「限时特惠槽」买到全局池里的<strong>猎鹰战刃</strong>，点开猎鹰战刃的合成树（亲王短匕）同样可以解锁购买<strong>原版法师克星</strong>！</div>` : ""}
           ${heroesHtml}
         </div>
       `;
@@ -1212,7 +1233,11 @@
           return h ? `<img class="sm-mini-hero" src="${imgUrl(h.icon)}" alt="${esc(h.cn)}" title="${esc(h.cn)}" />` : "";
         }).join("");
         const more = heroes.length > 10 ? `<span class="sm-mini-more">+${heroes.length - 10}</span>` : "";
-        const reachTxt = it.kind === "lto_only" ? "全 31 英雄限时特惠" : `${heroes.length} / 31 英雄`;
+        const reachTxt = it.kind === "lto_only"
+          ? "全 31 英雄限时特惠"
+          : it.lto_global
+            ? `常规 ${heroes.length} 位 · 全员限时可刷`
+            : `${heroes.length} / 31 英雄`;
         return `
           <div class="sm-item-card ${isSel ? "selected" : ""}" data-sm-toggle="${esc(it.id)}">
             <div class="sm-item-top">
