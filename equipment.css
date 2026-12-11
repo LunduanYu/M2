@@ -140,3 +140,81 @@ kbd { border: 1px solid var(--line); border-radius: 4px; color: var(--soft-ink);
   .selectors select { max-width: min(155px, 42vw); }
   .search-wrap kbd { display: none; }
 }
+
+/* Shared controls for equipment, catalog and team. */
+:root {
+  --input: #fff;
+  --hover: #e9ede5;
+  --icon-panel: #e4e8de;
+  --accent-border: #bac5b8;
+  --on-accent: #fff;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #191e1a;
+  --paper: #222923;
+  --ink: #edf0e9;
+  --soft-ink: #b7c1b5;
+  --line: #3e493f;
+  --accent: #a0c5a7;
+  --accent-dark: #d0e8d2;
+  --wash: #36473a;
+  --active: #2b372d;
+  --input: #1a211c;
+  --hover: #344237;
+  --icon-panel: #3b493e;
+  --accent-border: #627367;
+  --on-accent: #19251c;
+}
+.header-meta { justify-self: end; display: flex; align-items: center; gap: 10px; }
+.theme-control { color: var(--soft-ink); background: transparent; border: 1px solid var(--line); border-radius: 4px; padding: 3px 8px; min-height: 30px; font-size: 12px; white-space: nowrap; }
+.brand-mark, .modes button[aria-pressed="true"] { color: var(--on-accent); }
+.search-wrap { border-color: var(--accent-border); background: var(--input); }
+.search-wrap input::placeholder, .search-icon { color: var(--soft-ink); }
+.search-icon { border-color: currentColor; }
+.search-icon::after { background: currentColor; }
+.thumb { background: var(--icon-panel); }
+.row-main:hover { background: var(--hover); }
+.results-meta, .filters-secondary, .detail-foot, .team-toolbar, .guide-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.filters-secondary, .team-toolbar, .guide-actions { justify-content: space-between; }
+.results-meta { justify-content: flex-end; align-items: center; }
+.filters-secondary .check, .picker-controls .check { margin: 0; }
+.pagination { display: flex; padding: 12px; gap: 10px; justify-content: center; align-items: center; border-top: 1px solid var(--line); }
+.pagination button:disabled, .row-main:disabled, .secondary:disabled { opacity: .55; cursor: default; }
+.guide-prose { color: var(--soft-ink); line-height: 1.7; margin: 0 0 12px; overflow-wrap: anywhere; }
+.guide-prose:last-child { margin-bottom: 0; }
+.detail-foot { gap: 12px; font-size: 13px; }
+.detail-foot details { flex: 0 0 100%; }
+a.hero-pill, a.recipe-part { text-decoration: none; color: var(--ink); }
+a.recipe-part:hover { background: var(--active); }
+.table-scroll { overflow: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; text-align: left; }
+table thead { background: var(--active); }
+table td, table th { padding: 7px 8px; border-bottom: 1px solid var(--line); }
+table th[scope="row"] { text-wrap: pretty; font-weight: 600; }
+table td { font-variant-numeric: tabular-nums; }
+.guide-actions { padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--line); }
+.picker-controls { display: grid; gap: 9px; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+.picker-controls .search-wrap { min-height: 40px; }
+.team-slots, .team-coverage { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 7px; }
+.slot { display: grid; grid-template-columns: minmax(0,1fr) auto; border: 1px solid var(--line); border-radius: var(--radius); align-items: center; }
+.slot[data-selected="true"] { border-color: var(--accent-border); background: var(--active); }
+.slot-main { text-align: left; min-height: 65px; color: inherit; padding: 7px; display: flex; gap: 7px; align-items: center; background: transparent; border: 0; min-width: 0; }
+.slot-main span:last-child { min-width: 0; }
+.slot-main small, .slot-main strong { display: block; overflow-wrap: anywhere; }
+.slot-main small { font-size: 12px; color: var(--soft-ink); }
+.slot-main .thumb { width: 40px; height: 34px; }
+.slot-remove { border: 0; width: 26px; height: 35px; padding: 0; background: none; color: var(--soft-ink); font-size: 18px; }
+.slot-remove:hover { color: var(--ink); background: var(--wash); }
+.team-coverage { border-top: 1px solid var(--line); padding-top: 8px; }
+.coverage-cell { display: flex; justify-content: space-between; gap: 6px; align-items: baseline; padding: 4px 8px; font-size: 13px; }
+.coverage-cell span { color: var(--soft-ink); }
+.coverage-cell strong { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.mobile-guide { display: none; }
+@media (max-width:800px) {
+  .header-meta { grid-row: 1; }
+  .team-slots, .team-coverage { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .mobile-guide { display: block; }
+  .guide-actions, .filters-secondary { gap: 5px; }
+  table td, table th { padding: 6px 5px; font-size: 12px; }
+}

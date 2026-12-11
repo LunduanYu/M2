@@ -235,7 +235,7 @@ function heroStock(hero) {
       items.map(i => part(i.id, reaches(i, hero.slug), true)).join("") + "</div></details>" : "";
   return '<div class="detail-header">' + thumb(hero, true) + '<div><h2>' + asText(hero.cn) +
     '</h2><span class="row-meta">' + asText(hero.en) + '</span></div></div>' +
-    '<p class="caption">点装备查看合成和其他可买英雄。 <a href="guide.html?hero=' +
+    '<p class="caption">点装备查看合成和其他可买英雄。 <a href="catalog.html?hero=' +
     encodeURIComponent(hero.slug) + '#catalog">查该英雄技能与纪念品</a></p>' +
     section("商店大件", (hero.shop_items || []), true) +
     section("可合古董", (hero.shop_antiques || []), true) +
@@ -293,6 +293,9 @@ function render() {
   }
   $("rows").innerHTML = rows.join("");
   $("comparison").innerHTML = compare();
+  const openCompare = $("open-compare");
+  openCompare.hidden = !state.pins.length;
+  openCompare.textContent = "对比 " + state.pins.length + " 件";
   $("detail-content").innerHTML = view ? (byHero ? heroStock(view) : equipmentDetail(view)) :
     '<p class="caption">选择一条结果查看详情。</p>';
   $("detail").dataset.mobileOpen = String(mobileOpen);
@@ -365,6 +368,12 @@ $("main").addEventListener("click", (event) => {
       }
       break;
     }
+    case "open-compare":
+      mobileOpen = true;
+      render();
+      $("detail").focus({preventScroll: true});
+      $("comparison").scrollIntoView({block: "nearest"});
+      break;
     case "clear-pins":
       state.pins = [];
       state.special = false;

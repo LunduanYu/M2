@@ -7,13 +7,16 @@
   <title>装备查询 · 迷幻奇境</title>
   <script>
     const query = new URLSearchParams(location.search);
-    const legacyKeys = ["category", "tier", "patch", "page", "entry"];
-    const legacyAnchor = location.hash && location.hash !== "#shop-matrix" && location.hash !== "#results";
-    if (legacyAnchor || legacyKeys.some(key => query.has(key))) {
+    const catalogKeys = ["category", "tier", "patch", "page", "entry"];
+    if (location.hash === "#comp-builder") location.replace("team.html");
+    else if (location.hash === "#catalog" || catalogKeys.some(key => query.has(key))) {
+      location.replace("catalog.html" + location.search);
+    } else if (location.hash && !["#shop-matrix", "#results"].includes(location.hash)) {
       location.replace("guide.html" + location.search + location.hash);
     }
   </script>
   <link rel="stylesheet" href="equipment.css">
+  <script src="theme.js" defer></script>
   <script src="equipment.js" type="module"></script>
 </head>
 <body>
@@ -22,10 +25,10 @@
       <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">M2</span><span>迷幻奇境</span></a>
       <nav aria-label="工具导航">
         <a href="./" aria-current="page">装备查询</a>
-        <a href="guide.html#catalog">查图鉴</a>
-        <a href="guide.html#comp-builder">高难配队</a>
+        <a href="catalog.html">查图鉴</a>
+        <a href="team.html">高难配队</a>
       </nav>
-      <span class="version" id="version" aria-label="客户端数据版本"></span>
+      <div class="header-meta"><span class="version" id="version" aria-label="客户端数据版本"></span><button type="button" class="theme-control" data-theme-control aria-label="切换主题"></button></div>
     </div>
   </header>
   <main class="width" id="main">
@@ -68,7 +71,7 @@
         <section class="results" id="results" aria-labelledby="results-title">
           <div class="results-head">
             <h2 id="results-title">装备列表</h2>
-            <span id="status" class="count" role="status" aria-live="polite">正在加载数据…</span>
+            <div class="results-meta"><span id="status" class="count" role="status" aria-live="polite">正在加载数据…</span><button id="open-compare" type="button" data-action="open-compare" class="secondary" hidden>查看对比</button></div>
           </div>
           <div id="rows"></div>
         </section>
