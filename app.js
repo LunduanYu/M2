@@ -1386,6 +1386,9 @@
           state.category = "";
           state.hero = h.slug;
           state.entryId = "";
+          state.q = "";
+          state.tier = "";
+          state.patchOnly = false;
           state.page = 1;
           render();
           $("catalog").scrollIntoView({ behavior: "smooth" });
@@ -2066,7 +2069,7 @@
 
       $("cb-playbook").querySelectorAll("[data-cb-item]").forEach((btn) => {
         btn.addEventListener("click", () => {
-          if (window.__openShopMatrixItem) window.__openShopMatrixItem(btn.dataset.cbItem);
+          location.assign("./?item=" + encodeURIComponent(btn.dataset.cbItem));
         });
       });
 
